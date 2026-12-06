@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galería · Momios Raid</title>
+    <meta name="description" content="Los mejores momentos de las ediciones del Momios Raid: dunas, pistas, hoteles y compañeros de aventura.">
+    <link rel="icon" href="fotos/logo-web.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- v2: mejoras de usabilidad (heurísticas de Nielsen) -->
+    <link rel="stylesheet" href="css/v2.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body data-pagina="galeria">
+    <header class="cabecera" id="cabecera"></header>
+
+    <main>
+        <section class="banner" style="background-image: url('fotos/dunas-desierto.jpg');">
+            <div class="contenedor">
+                <p class="etiqueta">Edición Merzouga 2025</p>
+                <h1>Galería</h1>
+                <p class="subtitulo">Los mejores momentos de la edición, los hoteles que visitamos y todo lo que vivimos.</p>
+            </div>
+        </section>
+
+        <!-- ============ EDICIÓN MERZOUGA 2025 ============
+             Las fotos las pinta js/web.js a partir de data-total (cuántas hay)
+             y data-carpeta (dónde están). Si añades fotos, súmalas a data-total.
+             data-quitar: números de fotos borradas (sueltos o en tramos, separados por comas). -->
+        <section class="seccion">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Merzouga 2025</p>
+                    <h2>Los mejores momentos</h2>
+                    <p>Pulsa cualquier foto para verla en grande.</p>
+                </div>
+                <div class="galeria galeria-auto" data-total="141" data-quitar="19-27, 39, 40, 141" data-carpeta="fotos/galeria-2025"></div>
+                <div class="mas-fotos">
+                    <button class="boton boton-azul" id="ver-mas" type="button">Ver más fotos</button>
+                    <p class="contador-fotos" id="contador-fotos"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ OTRAS FOTOS ============ -->
+        <section class="seccion seccion-beige">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Por el camino</p>
+                    <h2>Paisajes del raid</h2>
+                </div>
+                <div class="galeria">
+                    <button class="g-ancha aparece"><img src="fotos/dunas-desierto.jpg" alt="Dunas de Merzouga con huellas de coches y una caravana de dromedarios" loading="lazy"></button>
+                    <button class="aparece"><img src="fotos/quads-atardecer.jpg" alt="Participante con casco en un quad sobre las dunas al atardecer" loading="lazy"></button>
+                    <button class="aparece"><img src="fotos/fondo-rocoso.jpg" alt="Carretera de montaña entre paredes de roca rojiza" loading="lazy"></button>
+                    <button class="aparece"><img src="fotos/monte-puesta-sol.jpg" alt="Fortaleza con faro en lo alto de un monte al atardecer" loading="lazy"></button>
+                    <button class="aparece"><img src="fotos/paisaje-roca.jpg" alt="Llanura desértica inmensa vista desde lo alto de una ladera" loading="lazy"></button>
+                    <button class="g-ancha aparece"><img src="fotos/foto-grupal.jpg" alt="Participantes celebrando con los brazos en alto sobre una duna" loading="lazy"></button>
+                    <button class="g-ancha aparece"><img src="fotos/coches-atardecer.jpg" alt="Coches del raid parados en la pista mientras el sol se pone" loading="lazy"></button>
+                    <button class="aparece"><img src="fotos/atardecer-desierto.jpg" alt="Puesta de sol sobre el mar de dunas" loading="lazy"></button>
+                    <button class="aparece"><img src="fotos/coche-atardecer.jpg" alt="Land Rover cargado camino del ferry al atardecer" loading="lazy"></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie" id="pie"></footer>
+
+    <div class="visor" id="visor" hidden>
+        <button class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar">×</button>
+        <img id="visor-img" src="" alt="">
+    </div>
+
+    <script src="js/web.js"></script>
+    <script src="js/v2.js"></script>
+    <!-- Banner de cookies y bloqueo del contenido externo hasta que se acepte -->
+    <script src="js/cookies.js"></script>
+</body>
+
+</html>

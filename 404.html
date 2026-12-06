@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Página no encontrada · Momios Raid</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/fotos/logo-web.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <!-- Rutas con "/" delante: esta página puede salir en cualquier dirección mal escrita -->
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/v2.css">
+    <base href="/">
+</head>
+
+<!-- v2 · H9: si alguien llega a una dirección que no existe, le explicamos qué pasa y cómo seguir.
+     GitHub Pages muestra esta página automáticamente cuando no encuentra otra. -->
+<body data-pagina="error">
+    <header class="cabecera" id="cabecera"></header>
+
+    <main class="pagina-mensaje">
+        <div class="contenedor estrecho">
+            <p class="grande">404</p>
+            <h1 style="font-size: 1.8rem; margin-top: 16px;">Te has salido de la pista</h1>
+            <p class="texto-grande">Esta página no existe o ha cambiado de sitio. Puede que el enlace esté mal escrito.
+                Desde aquí puedes volver al recorrido:</p>
+            <div class="botones">
+                <a class="boton boton-naranja" href="index.html">Ir al inicio</a>
+                <a class="boton boton-azul" href="edicion-2027.html">Edición 2027</a>
+                <a class="boton boton-azul" href="preguntas.html">Preguntas frecuentes</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie" id="pie"></footer>
+    <script>
+        // Direcciones antiguas con barra final (p. ej. /inscripciones/ de la web de IONOS):
+        // quitamos la barra y vamos a la página nueva, que existe sin ella.
+        if (location.pathname.length > 1 && location.pathname.endsWith("/")) {
+            location.replace(location.pathname.slice(0, -1) + location.search + location.hash);
+        }
+    </script>
+    <script src="js/web.js"></script>
+    <script src="js/v2.js"></script>
+    <!-- Banner de cookies y bloqueo del contenido externo hasta que se acepte -->
+    <script src="js/cookies.js"></script>
+</body>
+
+</html>

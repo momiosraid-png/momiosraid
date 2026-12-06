@@ -1,0 +1,8 @@
+# Lo que NO se sube a GitHub (notas internas y herramientas)
+*.md
+herramientas/
+.claude/
+.wrangler/
+_redirects
+.netlify/
+.assetsignore

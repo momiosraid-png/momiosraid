@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscripciones 2027 · Momios Raid</title>
+    <meta name="description" content="Inscríbete en el Momios Raid 2027, del 12 al 18 de marzo, destino Fez. Precio, formas de pago y formulario de inscripción.">
+    <link rel="icon" href="fotos/logo-web.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- v2: mejoras de usabilidad (heurísticas de Nielsen) -->
+    <link rel="stylesheet" href="css/v2.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body data-pagina="inscripciones">
+    <header class="cabecera" id="cabecera"></header>
+
+    <main>
+        <section class="banner" style="background-image: url('fotos/atardecer-desierto.jpg');">
+            <div class="contenedor">
+                <p class="etiqueta">Destino Fez · 12–18 marzo 2027</p>
+                <h1>Inscripciones</h1>
+                <p class="subtitulo">Inscripciones abiertas desde el 1 de noviembre de 2026. Plazas muy limitadas.</p>
+            </div>
+        </section>
+
+        <!-- ============ CÓMO FUNCIONA (v2 · H10: ayuda antes de empezar) ============ -->
+        <section class="seccion" style="padding-bottom: 0;">
+            <div class="contenedor">
+                <ol class="pasos">
+                    <li class="aparece"><h3>Rellena la inscripción</h3><p>Más abajo, con tus datos, los de tu copiloto y tu vehículo. Tarda unos minutos.</p></li>
+                    <li class="aparece"><h3>Llamamos para conocerte</h3><p>Para concretar los pagos y conocerte, recibirás una llamada nuestra.</p></li>
+                    <li class="aparece"><h3>Prepara el coche</h3><p>Con la <a href="normas.html#material">lista de material</a>, que puedes ir marcando.</p></li>
+                </ol>
+                <div class="botones"><a class="boton boton-naranja" href="#formulario">Ir al formulario</a></div>
+            </div>
+        </section>
+
+        <!-- ============ PRECIO ============ -->
+        <section class="seccion">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Precio</p>
+                    <h2>Cuánto cuesta</h2>
+                    <p>Precio para dos momios y su vehículo, con todo lo que incluye la inscripción.</p>
+                </div>
+                <div class="precio">
+                    <div class="precio-caja principal aparece">
+                        <p class="etiqueta">2 momios + coche</p>
+                        <p class="precio-cifra">2.100 €</p>
+                        <p>Ferry, hoteles en media pensión, navegación, seguros y asistencia.</p>
+                    </div>
+                    <div class="precio-caja aparece">
+                        <p class="etiqueta">Cada acompañante más</p>
+                        <p class="precio-cifra">850 €</p>
+                        <p>Por cada persona adicional en el mismo coche.</p>
+                    </div>
+                </div>
+                <p class="nota">Los precios son aceptando la publicidad de los patrocinadores: las puertas delanteras y el
+                    parasol quedan a disposición de la organización.</p>
+            </div>
+        </section>
+
+        <!-- ============ PAGO ============ -->
+        <section class="seccion seccion-beige">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Pago</p>
+                    <h2>Cómo se paga</h2>
+                    <p>Todos los pagos se hacen por transferencia. Te contactamos en cuanto completes la inscripción.</p>
+                </div>
+                <div class="tarjetas">
+                    <article class="tarjeta aparece"><h3>Pago único</h3><p>Un solo pago por el total de la inscripción.</p></article>
+                    <article class="tarjeta tarjeta-naranja aparece"><h3>50 % + 50 %</h3><p>Un pago inicial del 50 % y el resto antes de la fecha que indique la organización.</p></article>
+                    <article class="tarjeta aparece"><h3>A tu ritmo</h3><p>Un pago inicial mínimo y el resto como prefieras, antes de la fecha límite.</p></article>
+                </div>
+                <p class="nota">Antes de inscribirte, lee las <a href="normas.html">normas de participación</a> (incluyen las condiciones de devolución).</p>
+            </div>
+        </section>
+
+        <!-- ============ FORMULARIO ============ -->
+        <section class="seccion" id="formulario">
+            <div class="contenedor estrecho">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Reserva tu plaza</p>
+                    <h2>Formulario de inscripción</h2>
+                    <p>Si el formulario no se ve bien, <a href="https://form.jotform.com/vimonfor755/formulario-inscripciones-momios" target="_blank" rel="noopener">ábrelo en una página aparte</a>
+                        o escríbenos por <a href="https://api.whatsapp.com/send?phone=34619959609&text=Hola%2C%20quiero%20inscribirme%20en%20el%20Momios%20Raid%202027">WhatsApp</a>.</p>
+                </div>
+                <!-- El mismo formulario de JotForm que usa la web actual.
+                     Va en data-src (no en src) para que NO se cargue hasta aceptar el contenido externo:
+                     lo carga js/cookies.js. Mientras tanto se ve el aviso de justo debajo. -->
+                <div class="bloqueo-externo">
+                    <p><strong>El formulario de inscripción es de JotForm</strong>, que puede instalar cookies.
+                        Para verlo aquí necesitamos tu permiso.</p>
+                    <div class="botones">
+                        <button type="button" class="boton boton-naranja" data-aceptar-externo>Aceptar y mostrar el formulario</button>
+                        <a class="boton boton-azul" href="https://form.jotform.com/vimonfor755/formulario-inscripciones-momios" target="_blank" rel="noopener">Abrirlo en otra página</a>
+                    </div>
+                </div>
+                <iframe class="marco-formulario" title="Formulario de inscripción Momios Raid" hidden
+                    data-src="https://form.jotform.com/vimonfor755/formulario-inscripciones-momios" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie" id="pie"></footer>
+    <script src="js/web.js"></script>
+    <script src="js/v2.js"></script>
+    <!-- Banner de cookies y bloqueo del contenido externo hasta que se acepte -->
+    <script src="js/cookies.js"></script>
+</body>
+
+</html>

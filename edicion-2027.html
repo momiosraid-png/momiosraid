@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edición 2027 marzo · Destino Fez · Momios Raid</title>
+    <meta name="description" content="Momios Raid 2027: del 12 al 18 de marzo, de Nador a Fez. Recorrido, etapas, qué incluye, requisitos y precio. Pide información personalizada.">
+    <link rel="icon" href="fotos/logo-web.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <!-- Leaflet: librería para el mapa de satélite -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- v2: mejoras de usabilidad (heurísticas de Nielsen) -->
+    <link rel="stylesheet" href="css/v2.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body data-pagina="edicion-2027">
+    <header class="cabecera" id="cabecera"></header>
+
+    <main>
+        <!-- ============ CABECERA CORTA (para que el mapa se vea enseguida) ============ -->
+        <section class="banner banner-corto" style="background-image: url('fotos/galeria-2025/grande/raid-2025-003.jpg');">
+            <div class="contenedor">
+                <p class="etiqueta">Momios Raid · Destino Fez</p>
+                <h1>Edición 2027 marzo</h1>
+                <ul class="datos-edicion">
+                    <li>12–18 de marzo de 2027</li>
+                    <li>Nador → Fez</li>
+                    <li>6 etapas</li>
+                    <li><strong>2.100 €</strong> · 2 momios + coche</li>
+                    <li>Inscripciones desde el 1 de noviembre de 2026</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ RECORRIDO EN SATÉLITE ============ -->
+        <section class="seccion" id="recorrido" style="padding-top: 40px;">
+            <div class="contenedor">
+                <div class="recorrido-satelite">
+                    <!-- Aquí js/web.js dibuja el mapa de satélite -->
+                    <div class="mapa-satelite" id="mapa-satelite" role="img"
+                        aria-label="Mapa de satélite con la ruta: Nador, Bouarfa, Er-Rachidia, Merzouga, Midelt y Fez"></div>
+
+                    <div>
+                        <h2 style="font-size: 1.6rem;">Las etapas</h2>
+                        <p class="nota" style="margin-top: 0;">Pulsa una etapa para verla en el mapa.</p>
+                        <ol class="lista-etapas">
+                            <li><button type="button"><span class="color"></span><span class="num">01</span><span><strong>Nador → Bouarfa</strong><small>Desembarco y primera etapa hacia el sur</small></span></button></li>
+                            <li><button type="button"><span class="color"></span><span class="num">02</span><span><strong>Bouarfa → Er-Rachidia</strong><small>Pistas hacia el valle del Ziz</small></span></button></li>
+                            <li><button type="button"><span class="color"></span><span class="num">03</span><span><strong>Er-Rachidia → Merzouga</strong><small>Hacia el Erg Chebbi y las primeras dunas</small></span></button></li>
+                            <li><button type="button"><span class="color"></span><span class="num">04</span><span><strong>Merzouga → Merzouga</strong><small>Etapa en bucle entre dunas</small></span></button></li>
+                            <li><button type="button"><span class="color"></span><span class="num">05</span><span><strong>Merzouga → Midelt</strong><small>Subida hacia el Atlas Medio</small></span></button></li>
+                            <li><button type="button"><span class="color"></span><span class="num">06</span><span><strong>Midelt → Fez</strong><small>Meta, trofeos y cena de despedida</small></span></button></li>
+                        </ol>
+                        <!-- v2 · H3: salida clara para volver a ver toda la ruta -->
+                        <button class="boton boton-azul boton-pequeno boton-ruta-completa" type="button" id="ver-ruta-completa">Ver ruta completa</button>
+                    </div>
+                </div>
+                <p class="nota">Trazado orientativo: las líneas unen las ciudades de salida y llegada, no son el track real.
+                    Las etapas combinan pistas, dunas, zonas rocosas y tramos de navegación, y pueden cambiar hasta que la
+                    organización publique el recorrido definitivo.</p>
+            </div>
+        </section>
+
+        <!-- v2: beneficios exclusivos (los 14 de la web original) con los precios justo al lado,
+             nada más terminar el mapa -->
+        <section class="seccion seccion-beige" id="precio">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Tu inscripción 2027</p>
+                    <h2>Beneficios exclusivos incluidos en tu inscripción</h2>
+                </div>
+                <div class="beneficios-precio">
+                    <article class="tarjeta aparece">
+                        <h3>Todo esto va incluido</h3>
+                        <ul class="lista-beneficios">
+                            <li>Ferry ida y vuelta (2 personas + auto).</li>
+                            <li>Alojamientos en Marruecos en hoteles o riad en media pensión (desayuno, cena y cena fiesta de despedida).</li>
+                            <li>Rutas en digital y papel.</li>
+                            <li>Navegación gestionada por equipo profesional de rally.</li>
+                            <li>Balizas de seguimiento.</li>
+                            <li>Seguimiento online a tiempo real.</li>
+                            <li>Información de trámites aduaneros.</li>
+                            <li>Seguro de viaje personal a cada participante, con las mejores y más completas coberturas.</li>
+                            <li>Asistencia mecánica en pista (averías leves).</li>
+                            <li>Asistencia-rescate en etapas.</li>
+                            <li>Recuerdo de la prueba.</li>
+                            <li>Adhesivos y placa dorsal de la prueba.</li>
+                            <li>Trofeos por participación.</li>
+                            <li>Pack de bienvenida.</li>
+                        </ul>
+                    </article>
+
+                    <aside class="caja-precios aparece">
+                        <p class="etiqueta">Precio 2027</p>
+                        <div class="precio-linea">
+                            <span>2 momios + coche</span>
+                            <strong>2.100 €</strong>
+                        </div>
+                        <div class="precio-linea">
+                            <span>Cada acompañante más</span>
+                            <strong>850 €</strong>
+                        </div>
+                        <p class="precio-nota">Pago por transferencia, en uno o varios plazos.</p>
+                        <a class="boton boton-naranja" href="inscripciones.html">Inscríbete</a>
+                    </aside>
+                </div>
+            </div>
+        </section>
+        <!-- ============ QUÉ ES ============ -->
+        <section class="seccion seccion-beige">
+            <div class="contenedor dos-columnas">
+                <div class="aparece">
+                    <p class="etiqueta">¿Qué es Momios Raid?</p>
+                    <h2>Aventura solidaria en el desierto</h2>
+                    <p class="texto-grande">Un raid de aventura de carácter solidario y sin ánimo de lucro por el desierto
+                        de Marruecos, pensado para quien busca emoción, navegación off-road y superación personal.</p>
+                    <p>Combina turismo, acciones solidarias y experiencias culturales únicas. Visitarás parajes
+                        espectaculares, con la mejor compañía, hoteles de primera y muchas sorpresas que te dejarán una
+                        huella inolvidable.</p>
+                </div>
+                <figure class="foto-marco aparece">
+                    <img src="fotos/galeria-2025/grande/raid-2025-001.jpg" alt="Participantes tirando de una cuerda para sacar un coche de la arena" loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ FECHA Y FORMATO ============ -->
+        <section class="seccion">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Fecha y formato</p>
+                    <h2>Una semana en el sur de Marruecos</h2>
+                </div>
+                <div class="tarjetas">
+                    <article class="tarjeta aparece"><h3>Fechas</h3><p>Del 12 al 18 de marzo de 2027.</p></article>
+                    <article class="tarjeta tarjeta-naranja aparece"><h3>Inscripciones</h3><p>Abiertas desde el 1 de noviembre de 2026. Plazas muy limitadas.</p></article>
+                    <article class="tarjeta aparece"><h3>Formato</h3><p>Una semana de aventura en varias etapas por distintos puntos del sur de Marruecos.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ QUIÉN PUEDE IR Y QUÉ NO INCLUYE ============ -->
+        <section class="seccion seccion-azul">
+            <div class="contenedor">
+                <div class="tarjetas tarjetas-2">
+                    <article class="tarjeta aparece">
+                        <h3>¿Quién puede participar?</h3>
+                        <ul>
+                            <li>Mayores de edad con carnet de conducir en vigor, como piloto o copiloto.</li>
+                            <li>Menores como acompañantes, si van con su padre o su madre (previa consulta con la organización).</li>
+                            <li>Vehículos 2x4, 4x4, furgonetas y buggies con la documentación en regla.</li>
+                        </ul>
+                    </article>
+                    <article class="tarjeta tarjeta-naranja aparece">
+                        <h3>¿Qué no incluye?</h3>
+                        <ul>
+                            <li>Combustible, peajes y gastos personales.</li>
+                            <li>Comida durante el raid y bebidas en los hoteles.</li>
+                            <li>Alquiler del sistema de geolocalización
+                                <span class="ayuda" tabindex="0" data-ayuda="El localizador GPS es obligatorio y lo gestiona la organización. Cuesta unos 100 € por coche.">?</span></li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ REQUISITOS ============ -->
+        <section class="seccion">
+            <div class="contenedor dos-columnas">
+                <figure class="foto-marco aparece">
+                    <img src="fotos/galeria-2025/grande/raid-2025-004.jpg" alt="Todoterreno preparado para el raid, iluminado de noche" loading="lazy">
+                </figure>
+                <div class="aparece">
+                    <p class="etiqueta">Requisitos y equipo</p>
+                    <h2>Qué necesitas</h2>
+                    <ul class="texto-largo" style="padding-left: 22px;">
+                        <li>Permiso de conducir en vigor (piloto y copiloto).</li>
+                        <li>Neumáticos off-road adecuados y repuestos.</li>
+                        <li>Kit de navegación y comunicación (emisora CB y walkie).</li>
+                        <li>Elementos de seguridad: extintor, pala, botiquín, agua…</li>
+                        <li>Material escolar, ropa o juguetes para donar a las comunidades locales.</li>
+                    </ul>
+                    <div class="botones">
+                        <a class="boton boton-azul" href="normas.html">Ver normas y requisitos completos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ESPÍRITU ============ -->
+        <section class="foto-completa foto-momio cinta-ancha" style="background-image: url('fotos/oct25/entrega-ninos-1.jpg'); background-position: center 35%;" role="img"
+            aria-label="Niños de una aldea con cuadernos, lápices y juguetes entregados por un participante del Momios Raid">
+            <div class="contenedor">
+                <p class="frase aparece">Aventura,<br>camaradería<br>y solidaridad</p>
+            </div>
+        </section>
+
+        <section class="seccion seccion-naranja seccion-delgada">
+            <div class="contenedor estrecho aparece">
+                <p class="etiqueta">Espíritu del evento</p>
+                <h2>No es una carrera: es una aventura compartida</h2>
+                <p class="texto-grande">Momios Raid combina la aventura no competitiva con un fuerte compromiso con la
+                    solidaridad y la cooperación con las poblaciones locales del desierto. Está pensado para crear
+                    recuerdos inolvidables, fomentar la camaradería y poner a prueba tu conducción, tu orientación y tu
+                    resistencia.</p>
+            </div>
+        </section>
+
+        <!-- ============ FOTOS ============ -->
+        <section class="seccion">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Lo que te espera</p>
+                    <h2>Así fue la última edición</h2>
+                </div>
+                <div class="franja-fotos aparece">
+                    <img src="fotos/galeria-2025/mini/raid-2025-005.jpg" alt="Cena de grupo en un hotel marroquí" loading="lazy">
+                    <img src="fotos/galeria-2025/mini/raid-2025-006.jpg" alt="Ruinas de adobe en mitad del desierto" loading="lazy">
+                    <img src="fotos/quads-atardecer.jpg" alt="Participante en quad sobre las dunas al atardecer" loading="lazy">
+                    <img src="fotos/coches-atardecer.jpg" alt="Coches del raid en la pista al atardecer" loading="lazy">
+                </div>
+                <div class="botones"><a class="boton boton-azul" href="galeria.html">Ver la galería completa</a></div>
+            </div>
+        </section>
+
+        <!-- ============ INFORMACIÓN PERSONALIZADA ============ -->
+        <section class="seccion seccion-beige" id="informacion">
+            <div class="contenedor dos-columnas" style="align-items: start;">
+                <div class="aparece">
+                    <p class="etiqueta">¿Tienes dudas?</p>
+                    <h2>Información personalizada</h2>
+                    <p class="texto-grande">Déjanos tus datos y te contamos todo sobre la edición 2027: tu coche, tu
+                        equipo, los pagos o lo que necesites.</p>
+                    <p>También puedes escribirnos directamente por WhatsApp o seguirnos en redes:</p>
+                    <div data-redes></div>
+                </div>
+
+                <form class="formulario aparece" name="informacion-2027" method="POST" action="https://api.web3forms.com/submit">
+                    <!-- Web3Forms recibe el formulario y lo reenvía por correo. La "clave" solo dice a qué correo
+                         mandarlo: no es secreta y puede estar en el código. -->
+                    <input type="hidden" name="access_key" value="PEGAR-AQUI-LA-CLAVE-DE-WEB3FORMS">
+                    <input type="hidden" name="subject" value="Petición de información Edición 2027">
+                    <input type="hidden" name="from_name" value="Web Momios Raid">
+                    <input type="hidden" name="redirect" value="https://momiosraid.com/gracias">
+                    <!-- Trampa para robots: una persona no la ve; si llega marcada, Web3Forms descarta el envío -->
+                    <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off">
+                    <label for="info-nombre">Nombre *<input id="info-nombre" name="nombre" required autocomplete="name"></label>
+                    <label for="info-telefono">Teléfono *<input id="info-telefono" name="telefono" type="tel" inputmode="tel" pattern="[0-9 +]{9,15}" required autocomplete="tel"></label>
+                    <label for="info-correo">Correo electrónico *<input id="info-correo" name="correo" type="email" required autocomplete="email"></label>
+                    <label for="info-mensaje">Mensaje *<textarea id="info-mensaje" name="mensaje" minlength="10" rows="4" required placeholder="Cuéntanos qué coche tienes, cuántos sois o qué quieres saber"></textarea></label>
+                    <label class="casilla" for="info-acepto"><input id="info-acepto" name="acepto" type="checkbox" required>
+                        <span>Acepto que estos datos se almacenen y procesen para ponernos en contacto. Puedo revocar mi
+                            consentimiento cuando quiera. Más información en la <a href="privacidad.html">política de privacidad</a>.</span></label>
+                    <p class="aviso-formulario" role="alert" hidden></p>
+                    <button class="boton boton-naranja" type="submit">Pedir información</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie" id="pie"></footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/web.js"></script>
+    <script src="js/v2.js"></script>
+    <!-- Banner de cookies y bloqueo del contenido externo hasta que se acepte -->
+    <script src="js/cookies.js"></script>
+</body>
+
+</html>

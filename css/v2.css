@@ -1,0 +1,600 @@
+/* =========================================================
+   MOMIOS RAID · VERSIÓN 2
+   Este archivo va DESPUÉS de estilos.css y cambia el aspecto
+   siguiendo las 10 heurísticas de usabilidad de Jakob Nielsen.
+   Cada bloque indica qué heurística aplica (H1…H10).
+   ========================================================= */
+
+
+/* ---------- Colores de la v2: más azul y naranja, menos beige ----------
+   El fondo pasa a blanco y las secciones "beige" se vuelven azul muy claro. */
+:root {
+    --fondo: #FFFFFF;
+    --beige: #EAF2FD;          /* antes beige: ahora azul cielo muy claro */
+    --linea: #D6E2F3;
+    --arena: #F6B98F;          /* tono melocotón que casa con el naranja */
+}
+.seccion-beige { background: var(--beige); border-top: 5px solid var(--azul); }
+.cabeza-seccion h2::after { content: ""; display: block; width: 64px; height: 5px; margin-top: 14px; border-radius: 5px; background: linear-gradient(90deg, var(--naranja), var(--azul)); }
+.seccion-azul .cabeza-seccion h2::after, .seccion-naranja .cabeza-seccion h2::after { background: var(--blanco); }
+.tarjeta { border-top-color: var(--azul); }
+.tarjeta-naranja { border-top-color: var(--naranja); }
+.etiqueta { color: var(--naranja); }
+/* Tarjetas blancas dentro de secciones azules: texto oscuro, para que se lea */
+.seccion-azul .tarjeta, .seccion-azul .tarjeta li { color: var(--texto); }
+.seccion-azul .tarjeta h3 { color: var(--azul-oscuro); }
+.seccion-azul .precio-caja .etiqueta { color: var(--naranja); }
+.seccion-azul .precio-caja { color: var(--texto); }
+
+
+/* ---------- H8 · Diseño estético y minimalista ----------
+   Menos tamaños de letra, más aire y títulos más contenidos. */
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
+.seccion { padding: 84px 0; }
+.cabeza-seccion { margin-bottom: 36px; }
+.texto-grande { font-size: 1.12rem; }
+.foto-completa { background-attachment: scroll; }   /* sin parallax: menos distracción y más rápido */
+
+
+/* ---------- H4 · Consistencia y estándares ----------
+   Jerarquía de botones fija:
+   · Naranja relleno = la acción principal (Inscríbete). Solo una por pantalla.
+   · Azul con borde = acciones secundarias (ver más, ir a otra página). */
+.boton-azul { background: transparent; color: var(--azul); border-color: var(--azul); }
+.boton-azul:hover { background: var(--azul); color: var(--blanco); }
+.seccion-azul .boton-azul { color: var(--blanco); border-color: var(--blanco); }
+.seccion-azul .boton-azul:hover { background: var(--blanco); color: var(--azul-oscuro); }
+
+/* Los enlaces dentro de un texto siempre subrayados: se reconocen como enlace */
+p a, li a:not(.boton), .nota a { text-decoration: underline; text-underline-offset: 3px; }
+.pie a, .menu a, .migas a { text-decoration: none; }
+
+/* Foco del teclado siempre visible */
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; border-radius: 6px; }
+
+
+/* ---------- H1 · Visibilidad del estado del sistema ---------- */
+/* Barra de progreso de lectura (arriba del todo) */
+.progreso-lectura { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 60; background: linear-gradient(90deg, var(--azul), var(--naranja)); transition: width .1s linear; }
+
+/* Pastilla de estado: "Inscripciones abiertas" con un punto que late */
+/* En naranja (como en la v1) para que destaque sobre el cielo; el punto blanco late */
+.estado { display: inline-flex; align-items: center; gap: 10px; background: var(--naranja); color: var(--blanco); padding: 9px 18px; border-radius: 999px; font-weight: 600; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 8px 24px rgba(232, 82, 26, .35); }
+.estado::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--blanco); box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); animation: latido 2s infinite; }
+@keyframes latido { 70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
+
+
+/* ---------- H3 · Control y libertad: migas de pan y volver arriba ---------- */
+.migas { font-size: .9rem; margin-bottom: 14px; color: rgba(255, 255, 255, .85); }
+.migas ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
+.migas li + li::before { content: "›"; margin-right: 6px; opacity: .7; }
+.migas a { color: var(--blanco); font-weight: 600; }
+.migas a:hover { text-decoration: underline; }
+
+.volver-arriba {
+    position: fixed; right: 18px; bottom: 18px; z-index: 40;
+    width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--azul-oscuro); color: var(--blanco); font-size: 1.4rem;
+    box-shadow: 0 6px 18px rgba(12, 42, 85, .3);
+    opacity: 0; transform: translateY(20px); pointer-events: none;
+    transition: opacity .3s, transform .3s;
+}
+.volver-arriba.visible { opacity: 1; transform: none; pointer-events: auto; }
+
+
+/* ---------- H6 · Reconocer antes que recordar ---------- */
+/* Datos clave de la portada siempre a la vista, en una fila */
+.datos-clave { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255, 255, 255, .25); border-radius: 16px; overflow: hidden; margin-top: 28px; max-width: 860px; }
+.datos-clave div { background: rgba(12, 42, 85, .55); backdrop-filter: blur(6px); padding: 14px 16px; }
+.datos-clave dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--arena); font-weight: 600; }
+.datos-clave dd { margin: 2px 0 0; font-weight: 600; font-size: 1.05rem; color: var(--blanco); }
+
+/* Barra fija en el móvil con fecha, precio y el botón de reservar */
+.barra-reserva {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    display: none; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--blanco); border-top: 1px solid var(--linea);
+    box-shadow: 0 -6px 20px rgba(46, 33, 26, .1);
+    transform: translateY(110%); transition: transform .3s;
+}
+.barra-reserva.visible { transform: none; }
+.barra-reserva p { margin: 0; font-size: .85rem; line-height: 1.3; color: var(--texto-suave); }
+.barra-reserva strong { display: block; color: var(--azul-oscuro); font-size: .95rem; }
+.barra-reserva .boton { white-space: nowrap; flex: none; }
+
+/* Tres claves de la portada */
+.claves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.clave { background: var(--blanco); border-radius: var(--redondeo); overflow: hidden; box-shadow: 0 8px 30px rgba(46, 33, 26, .07); display: flex; flex-direction: column; }
+.clave img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.clave div { padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.clave p { color: var(--texto-suave); margin: 0; }
+.clave a { margin-top: auto; padding-top: 10px; font-weight: 600; }
+
+/* Incluye / no incluye */
+.incluye-no { display: grid; grid-template-columns: 1fr; gap: 22px; }
+
+/* Beneficios (a la izquierda, en dos columnas) y precios justo al lado */
+.beneficios-precio { display: grid; grid-template-columns: 1.7fr 1fr; gap: 22px; align-items: start; }
+.lista-beneficios { columns: 2 260px; column-gap: 28px; }
+.lista-beneficios li { break-inside: avoid; }
+.caja-precios {
+    position: sticky; top: 100px;           /* el precio te acompaña mientras lees los beneficios */
+    background: var(--azul-oscuro); color: var(--blanco);
+    border-radius: var(--redondeo); padding: 30px;
+    box-shadow: 0 20px 50px rgba(12, 42, 85, .25);
+    border-top: 6px solid var(--naranja);
+}
+.caja-precios .etiqueta { color: #F6B98F; }
+.precio-linea { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .15); }
+.precio-linea span { color: #C9D5EA; }
+.precio-linea strong { font-family: var(--letra-titulos); font-weight: 800; font-size: clamp(1.8rem, 3.6vw, 2.5rem); color: var(--blanco); white-space: nowrap; }
+.precio-linea:first-of-type strong { color: #FF8A52; }
+.precio-nota { font-size: .9rem; color: #C9D5EA; margin: 16px 0 20px; }
+.caja-precios .boton { width: 100%; text-align: center; }
+
+
+/* ---------- H10 · Ayuda y documentación ---------- */
+/* Pasos para inscribirse (aquí SÍ es una secuencia, por eso van numerados) */
+.pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: paso; }
+.pasos li { counter-increment: paso; background: var(--blanco); border-radius: var(--redondeo); padding: 28px; position: relative; border: 2px solid var(--linea); transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s; }
+.pasos li:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(12, 42, 85, .18); }
+.pasos li::before { content: counter(paso); position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--naranja); color: var(--blanco); font-family: var(--letra-titulos); font-weight: 800; font-size: 1.15rem; margin-bottom: 16px; box-shadow: 0 0 0 6px rgba(232, 82, 26, .15); }
+/* Línea que sale de cada número hacia la derecha, DENTRO de su tarjeta (no cruza el borde) */
+.pasos li::after {
+    content: ""; position: absolute; top: 52px; left: 90px; right: 28px; height: 4px; border-radius: 4px;
+    background: linear-gradient(90deg, var(--naranja) 0%, var(--azul) 100%);
+    transform-origin: left; transform: scaleX(0);
+    transition: transform 1s cubic-bezier(.2, .7, .2, 1) .3s;
+}
+/* La línea se "dibuja" cuando el paso aparece en pantalla */
+.pasos li.visible::after, html:not(.js) .pasos li::after { transform: scaleX(1); }
+.pasos li:nth-child(2)::after { transition-delay: .6s; }
+.pasos li:nth-child(3)::after { transition-delay: .9s; }
+.pasos h3, .seccion-azul .pasos h3 { margin-bottom: 6px; color: var(--azul-oscuro); }   /* tarjeta blanca: título oscuro */
+.pasos p { margin: 0; color: var(--texto-suave); }
+
+/* Botón "?" con ayuda al pasar el ratón o al enfocarlo con el teclado */
+.ayuda { position: relative; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 4px; border-radius: 50%; background: var(--azul); color: var(--blanco); font-size: .75rem; font-weight: 700; cursor: help; vertical-align: middle; }
+.ayuda::after {
+    content: attr(data-ayuda);
+    /* Se abre hacia la izquierda del "?" para no salirse de la pantalla en el móvil */
+    position: absolute; bottom: calc(100% + 8px); right: -8px;
+    width: 240px; max-width: 70vw; padding: 10px 12px; border-radius: 10px;
+    background: var(--azul-noche); color: var(--blanco); font-size: .85rem; font-weight: 400; line-height: 1.4; text-align: left;
+    display: none; z-index: 10;     /* oculto del todo (display: none) para que no ensanche la página */
+}
+.ayuda:hover::after, .ayuda:focus::after { display: block; }
+
+/* Buscador de preguntas */
+.buscador { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 26px; }
+.buscador input { flex: 1 1 260px; min-width: 0; font: inherit; padding: 14px 18px 14px 46px; border: 2px solid var(--linea); border-radius: 999px; background: var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E5D50' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 16px center / 20px no-repeat; color: var(--texto); }
+.buscador input:focus { outline: none; border-color: var(--azul); }
+.indice-preguntas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+.indice-preguntas a { padding: 6px 14px; border-radius: 999px; background: var(--beige); color: var(--azul-oscuro); font-weight: 600; text-decoration: none; font-size: .92rem; }
+.indice-preguntas a:hover { background: var(--azul); color: var(--blanco); }
+.sin-resultados { background: var(--beige); padding: 20px 24px; border-radius: 14px; }
+mark { background: #FFE08A; color: inherit; padding: 0 2px; border-radius: 3px; }
+
+
+/* ---------- H5 y H9 · Prevenir errores y ayudar a resolverlos ---------- */
+.formulario .error-campo { color: #B42318; font-size: .88rem; font-weight: 500; display: none; }
+.formulario .con-error input, .formulario .con-error textarea { border-color: #D92D20; background: #FFF6F5; }
+.formulario .con-error .error-campo { display: block; }
+.formulario .casilla { flex-wrap: wrap; }
+.formulario .casilla .error-campo { flex-basis: 100%; padding-left: 30px; }
+.formulario .pista { font-weight: 400; font-size: .85rem; color: var(--texto-suave); }
+.aviso-formulario { padding: 14px 18px; border-radius: 12px; font-weight: 500; }
+.aviso-formulario.error { background: #FEF3F2; color: #B42318; border: 1px solid #FECDCA; }
+.aviso-formulario.ok { background: #ECFDF3; color: #067647; border: 1px solid #ABEFC6; }
+.boton[disabled] { opacity: .6; cursor: wait; transform: none; }
+
+/* Confirmación dentro de la página antes de borrar la lista de material */
+.acciones-lista { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.acciones-lista .boton { padding: 9px 18px; font-size: .92rem; }
+
+
+/* ---------- H3 · Visor de fotos con anterior / siguiente ---------- */
+.visor-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .15); color: var(--blanco); font-size: 1.8rem; cursor: pointer; }
+.visor-nav:hover { background: var(--naranja); }
+.visor-anterior { left: 16px; }
+.visor-siguiente { right: 16px; }
+.visor-contador { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: var(--blanco); font-size: .95rem; background: rgba(0, 0, 0, .35); padding: 4px 12px; border-radius: 999px; }
+
+
+/* ---------- H3 · Mapa: botón para ver la ruta entera ---------- */
+.boton-ruta-completa { margin-top: 12px; }
+
+
+/* ---------- RECORRIDO CON SCROLL (portada) ---------- */
+.ruta-scroll { background: var(--azul-noche); color: #DCE6F5; padding: 90px 0 40px; }
+.ruta-scroll h2 { color: var(--blanco); font-size: clamp(2.2rem, 5vw, 3.6rem); }
+.ruta-scroll .etiqueta { color: var(--arena); }
+.ruta-scroll .nota { color: #8FA3C4; }
+.ruta-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 50px; }
+
+/* Cada etapa ocupa casi una pantalla: así el scroll "se para" en ella */
+.paso-ruta {
+    min-height: 72vh; display: flex; flex-direction: column; justify-content: center;
+    padding-left: 26px; border-left: 3px solid rgba(255, 255, 255, .12);
+    opacity: .3; transform: translateX(-10px);
+    transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1), border-color .6s;
+    cursor: pointer;
+}
+.paso-ruta.paso-intro { min-height: 60vh; border-left-color: transparent; cursor: default; }
+.paso-ruta.activo { opacity: 1; transform: none; border-left-color: var(--naranja); }
+.paso-num { font-family: var(--letra-titulos); font-weight: 800; font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1; color: var(--naranja); }
+.paso-ruta h3 { color: var(--blanco); font-size: clamp(1.4rem, 3vw, 2rem); margin: 10px 0; }
+.paso-ruta p { font-size: 1.12rem; max-width: 40ch; }
+.ruta-pista { color: var(--arena); font-weight: 600; animation: rebote 2s ease-in-out infinite; }
+@keyframes rebote { 50% { transform: translateY(6px); } }
+
+/* El mapa se queda pegado mientras bajas */
+.ruta-fija { position: relative; }
+.ruta-mapa { position: sticky; top: 90px; height: calc(100vh - 120px); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
+#mapa-scroll { position: absolute; inset: 0; background: var(--azul-noche); }
+.ruta-mapa .leaflet-control-zoom { display: none; }   /* aquí el zoom lo lleva el scroll */
+.ruta-indicador { position: absolute; top: 16px; left: 16px; z-index: 500; margin: 0; background: var(--naranja); color: var(--blanco); font-weight: 700; padding: 8px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+.ruta-foto { position: absolute; right: 16px; bottom: 26px; z-index: 500; margin: 0; width: 34%; max-width: 230px; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 4px solid var(--blanco); box-shadow: 0 12px 30px rgba(0, 0, 0, .4); transform: rotate(2deg); }
+.ruta-foto img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s, transform .6s; }
+.ruta-foto img.cambiando { opacity: 0; transform: scale(1.08); }
+.ruta-progreso { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255, 255, 255, .25); z-index: 500; }
+.ruta-progreso i { display: block; height: 100%; width: 0; background: var(--naranja); transition: width .8s cubic-bezier(.2, .7, .2, 1); }
+
+
+/* ---------- SOLIDARIO Y ¡SÉ UN MOMIO! ---------- */
+.foto-momio { min-height: 85vh; }
+.foto-momio .frase { text-shadow: 0 2px 30px rgba(255, 255, 255, .6); }
+.solidario-foto { margin: 24px 0 0; max-width: 300px; }
+.solidario-foto img { border-radius: 16px; border: 5px solid var(--blanco); transform: rotate(-2deg); box-shadow: 0 18px 40px rgba(90, 30, 20, .3); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.solidario-foto img:hover { transform: rotate(0) scale(1.03); }
+.solidario-foto figcaption { margin-top: 12px; font-size: .9rem; opacity: .9; }
+
+
+/* ---------- TRANSICIONES MÁS CUIDADAS ----------
+   Sin desenfoque: solo un movimiento que arranca rápido y frena suave al final. */
+/* Cómo funciona ahora (lo controla js/web.js):
+   · Antes de aparecer (sin "visible"): transparente y 36 px más abajo.
+   · Mientras entra (clase "entrando"): se usa esta transición, con su retraso.
+   · Cuando ya ha entrado, se quita "entrando": así cada tarjeta vuelve a usar SUS transiciones
+     (por ejemplo, subir al pasar el ratón) sin que esta regla se las pise. */
+.js .aparece:not(.visible) { opacity: 0; transform: translateY(36px); }
+.js .aparece.entrando { transition: opacity 1s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); }
+/* Las fotos se descubren de abajo arriba, como una cortina */
+.js .foto-marco.aparece img, .js .clave.aparece img { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s cubic-bezier(.2, .7, .2, 1) .15s, transform .8s; }
+.js .foto-marco.aparece.visible img, .js .clave.aparece.visible img { clip-path: inset(0 0 0 0); }
+/* La portada entra por partes al cargar */
+.portada .aparece > * { animation: subir 1s cubic-bezier(.2, .7, .2, 1) both; }
+.portada .aparece > :nth-child(2) { animation-delay: .12s; }
+.portada .aparece > :nth-child(3) { animation-delay: .24s; }
+.portada .aparece > :nth-child(4) { animation-delay: .36s; }
+.portada .aparece > :nth-child(5) { animation-delay: .5s; }
+@keyframes subir { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.clave { transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s; }
+.clave:hover { transform: translateY(-8px); box-shadow: 0 22px 50px rgba(46, 33, 26, .16); }
+.clave:hover img { transform: scale(1.05); }
+
+
+/* ---------- Páginas de gracias y error ---------- */
+.pagina-mensaje { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 140px 20px 80px; }
+.pagina-mensaje .grande { font-family: var(--letra-titulos); font-weight: 800; font-size: clamp(2.6rem, 12vw, 8rem); line-height: 1; color: var(--naranja); margin: 0; overflow-wrap: anywhere; }
+.pagina-mensaje .botones { justify-content: center; }
+
+
+/* ---------- Móvil ---------- */
+@media (max-width: 900px) {
+    .datos-clave { grid-template-columns: 1fr 1fr; }
+    .claves, .pasos, .incluye-no, .beneficios-precio { grid-template-columns: 1fr; }
+    .caja-precios { position: static; }
+    .barra-reserva { display: flex; }
+    .volver-arriba { bottom: 84px; }      /* que no tape la barra de reserva */
+    body { padding-bottom: 70px; }       /* hueco para la barra de reserva */
+    .visor-nav { width: 44px; height: 44px; }
+
+    /* Recorrido en el móvil: el mapa arriba (fijo) y las etapas pasan por debajo */
+    .ruta-grid { grid-template-columns: 1fr; gap: 0; }
+    .ruta-fija { order: -1; position: sticky; top: 72px; z-index: 2; }
+    .ruta-mapa { position: relative; top: 0; height: 42vh; border-radius: 16px; }
+    .ruta-pasos { position: relative; z-index: 1; }
+    .paso-ruta { min-height: 55vh; }
+    .paso-ruta.paso-intro { min-height: 40vh; }
+    .ruta-foto { width: 38%; bottom: 18px; }
+
+    /* Pasos en el móvil: número a la izquierda y línea vertical que baja hasta el siguiente */
+    .pasos li { display: grid; grid-template-columns: 48px 1fr; column-gap: 18px; }
+    .pasos li::before { grid-row: span 2; margin: 0; }
+    .pasos li::after { top: 84px; left: 50px; right: auto; bottom: 24px; width: 4px; height: auto; transform-origin: top; transform: scaleY(0); background: linear-gradient(180deg, var(--naranja), var(--azul)); }
+    .pasos li.visible::after { transform: scaleY(1); }
+}
+
+/* El parallax de "¡Sé un momio!" solo en ordenador (en móvil da problemas) */
+@media (min-width: 901px) {
+    .foto-momio { background-attachment: fixed; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .estado::before { animation: none; }
+}
+
+
+/* ---------- Equipo: filas centradas ----------
+   Así la última foto (Víctor) queda en el centro y no sola a la izquierda. */
+/* Ancho justo para 4 fotos por fila: 4 arriba y 3 abajo, centradas */
+.equipo { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 22px; max-width: calc(4 * 170px + 3 * 22px); margin: 0 auto; }
+.equipo .persona { flex: 0 0 170px; }
+@media (max-width: 560px) {
+    .equipo .persona { flex-basis: 140px; }
+    .persona-grande .avatar { width: 124px; height: 124px; }
+}
+
+
+/* ---------- NORMAS: tarjetas con icono, foto y material por temas ---------- */
+.normas-claves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.norma { background: var(--blanco); border-radius: var(--redondeo); padding: 30px; border: 2px solid var(--linea); transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s; }
+.norma:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(12, 42, 85, .14); }
+.norma p { margin: 0; color: var(--texto-suave); }
+.norma strong { color: var(--texto); }
+.norma-icono { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; margin-bottom: 16px; flex: none; }
+.norma-icono svg { width: 28px; height: 28px; fill: none; stroke: var(--blanco); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.norma-si .norma-icono { background: var(--azul); }
+.norma-no .norma-icono { background: var(--naranja); }
+.norma-info .norma-icono { background: var(--azul-oscuro); }
+.norma-si { border-top: 5px solid var(--azul); }
+.norma-no { border-top: 5px solid var(--naranja); }
+.norma-info { border-top: 5px solid var(--azul-oscuro); }
+
+.foto-normas { min-height: 70vh; background-position: center 55%; }
+.foto-normas .frase { color: var(--blanco); text-shadow: 0 3px 24px rgba(0, 0, 0, .45); }
+
+.grupos-material { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.material { background: var(--blanco); color: var(--texto); border-radius: var(--redondeo); padding: 26px; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.material:hover { transform: translateY(-5px); }
+.material h3 { display: flex; align-items: center; gap: 12px; color: var(--azul-oscuro); font-size: 1.05rem; }
+.material-icono { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--naranja); flex: none; }
+.material:nth-child(even) .material-icono { background: var(--azul); }
+.material-icono svg { width: 22px; height: 22px; fill: none; stroke: var(--blanco); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.material ul { list-style: none; margin: 0; padding: 0; }
+.material li { padding: 7px 0 7px 26px; position: relative; border-top: 1px solid var(--linea); font-size: .97rem; }
+.material li:first-child { border-top: 0; }
+.material li::before { content: "✓"; position: absolute; left: 0; color: var(--naranja); font-weight: 700; }
+.material-solidario { background: var(--naranja); color: var(--blanco); }
+.material-solidario h3 { color: var(--blanco); }
+.material-solidario .material-icono { background: var(--blanco); }
+.material-solidario .material-icono svg { stroke: var(--naranja); }
+.material-solidario li::before { color: var(--blanco); }
+
+.aviso-importante { display: flex; gap: 18px; align-items: center; margin-top: 30px; background: var(--naranja); color: var(--blanco); border-radius: var(--redondeo); padding: 22px 26px; box-shadow: 0 14px 34px rgba(232, 82, 26, .35); }
+.aviso-importante .norma-icono { background: var(--blanco); margin: 0; }
+.aviso-importante .norma-icono svg { stroke: var(--naranja); }
+.aviso-importante p { margin: 0; font-size: 1.05rem; }
+
+@media (max-width: 900px) {
+    .normas-claves { grid-template-columns: 1fr; }
+    .foto-normas { min-height: 50vh; }
+}
+
+
+/* ---------- Barra de navegación azul translúcida ----------
+   Al bajar (y en las páginas interiores) la cabecera es azul semitransparente
+   con efecto cristal: se intuye la foto de detrás. Texto en blanco. */
+.cabecera.con-fondo, .cabecera.menu-abierto {
+    background: rgba(18, 62, 122, .72);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    color: var(--blanco);
+    box-shadow: 0 6px 24px rgba(12, 42, 85, .25);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.cabecera .menu a.activo::after, .cabecera .menu a:not(.boton):hover::after { background: var(--naranja); }
+
+@media (max-width: 1260px) {
+    /* En el móvil el efecto cristal "encierra" al menú desplegable, así que usamos azul casi opaco */
+    .cabecera.con-fondo, .cabecera.menu-abierto { background: rgba(18, 62, 122, .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .menu { background: var(--azul-oscuro); color: var(--blanco); }
+    .menu .redes a { background: rgba(255, 255, 255, .12); }
+}
+
+
+/* ---------- Franja final del pie con los enlaces legales (donde se suelen buscar) ---------- */
+.pie-final { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; }
+.pie-final p { margin: 0; }
+.pie .pie-legal { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.pie .pie-legal a { color: var(--blanco); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pie .pie-legal a:hover { color: #FF8A52; }
+
+
+/* ---------- Vídeo de fondo de la portada ----------
+   Ocupa toda la portada (object-fit: cover recorta lo que sobra a los lados).
+   Empieza invisible y aparece con un fundido cuando ya se está reproduciendo. */
+.portada-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 60%;
+    opacity: 0; transition: opacity 1.2s ease;
+    filter: saturate(1.12) contrast(1.06);     /* un poco más de color: el vídeo de WhatsApp viene apagado */
+}
+.portada-video.listo { opacity: 1; }
+.portada-video.fundido { opacity: .15; transition-duration: .6s; }
+@media (prefers-reduced-motion: reduce) { .portada-video { display: none; } }
+/* Al pasar el ratón por una tarjeta ya aparecida: sube un poco, sin esperar */
+.js .clave.aparece.visible:hover {
+    transform: translateY(-8px);
+    transition-delay: 0s;
+}
+
+/* ---------- Normas: aviso del seguro de viaje ---------- */
+.aviso-seguro {
+    display: flex; gap: 24px; align-items: flex-start;
+    margin-top: 28px; padding: 30px 32px;
+    border-radius: var(--redondeo);
+    background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
+    color: var(--blanco);
+    box-shadow: 0 18px 44px rgba(18, 62, 122, .3);
+    border-left: 8px solid var(--naranja);
+}
+.aviso-seguro h3 { color: var(--blanco); font-size: clamp(1.15rem, 2.4vw, 1.45rem); margin-bottom: 10px; }
+.aviso-seguro .etiqueta { color: #FFB48A; margin-bottom: 6px; }
+.aviso-seguro p { margin: 0 0 12px; color: #E3EBF8; }
+.aviso-seguro ul { margin: 0; padding-left: 20px; color: #E3EBF8; }
+.aviso-seguro li { margin-bottom: 6px; }
+.aviso-seguro strong { color: var(--blanco); }
+.seguro-icono { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: var(--naranja); box-shadow: 0 8px 20px rgba(232, 82, 26, .45); }
+.seguro-icono svg { width: 34px; height: 34px; fill: none; stroke: var(--blanco); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 560px) { .aviso-seguro { flex-direction: column; padding: 24px; } }
+
+
+/* ---------- Botón para descargar la lista en PDF ---------- */
+.boton-pdf {
+    display: inline-flex; align-items: center; gap: 14px; margin-top: 18px;
+    padding: 12px 20px 12px 12px; border-radius: 16px;
+    background: var(--blanco); border: 2px solid var(--azul); color: var(--azul-oscuro);
+    text-decoration: none; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s;
+}
+.boton-pdf:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(18, 62, 122, .18); }
+.pdf-icono { display: grid; place-items: center; width: 48px; height: 56px; border-radius: 8px; background: var(--naranja); color: var(--blanco); font-weight: 800; font-size: .8rem; letter-spacing: .05em; flex: none; clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%); }
+.boton-pdf strong { display: block; }
+.boton-pdf small { display: block; color: var(--texto-suave); font-size: .85rem; }
+
+
+/* ---------- Cintas de foto con frase ("¡Sé un momio!", etc.) ----------
+   Más delgadas y con el texto justo en el centro, en horizontal y en vertical. */
+.foto-completa, .foto-momio, .foto-normas {
+    min-height: 0;
+    height: clamp(240px, 40vh, 400px);
+    padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+}
+.foto-completa::before { content: ""; position: absolute; inset: 0; background: rgba(12, 42, 85, .18); }   /* un velo suave para que la frase se lea */
+.foto-completa .contenedor { position: relative; width: 100%; text-align: center; }
+.foto-completa .frase { margin: 0; font-size: clamp(1.9rem, 5vw, 3.8rem); }
+.foto-momio .frase { color: var(--blanco); text-shadow: 0 3px 24px rgba(0, 0, 0, .45); }
+
+
+/* ---------- Edición 2027: mapa y etapas caben en una pantalla ---------- */
+.banner-corto { padding: 118px 0 26px; }
+.banner-corto h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+.recorrido-satelite { align-items: stretch; }
+.mapa-satelite { min-height: 0; height: clamp(360px, calc(100vh - 150px), 640px); }
+.recorrido-satelite > div:last-child { display: flex; flex-direction: column; }
+.recorrido-satelite h2 { font-size: 1.35rem; margin-bottom: 4px; }
+.recorrido-satelite .nota { margin: 0 0 10px; font-size: .85rem; }
+.lista-etapas { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.lista-etapas li { flex: 1; display: flex; }
+.lista-etapas button { padding: 8px 14px; grid-template-columns: 14px 40px 1fr; gap: 10px; border-radius: 12px; }
+.lista-etapas .num { font-size: 1.1rem; }
+.lista-etapas strong { font-size: .95rem; }
+.lista-etapas small { font-size: .8rem; line-height: 1.3; display: block; }
+.lista-etapas .color { width: 14px; height: 14px; }
+.boton-ruta-completa { align-self: flex-start; }
+@media (max-width: 900px) {
+    .mapa-satelite { height: 55vh; }
+    .lista-etapas li { flex: none; }
+}
+
+
+/* ---------- Página "Próximamente" (Edición 2027 octubre) ---------- */
+.proximamente { position: relative; min-height: 100vh; display: flex; align-items: center; background-size: cover; background-position: center 60%; color: var(--blanco); text-align: center; padding: 120px 0 60px; }
+.proximamente::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 42, 85, .55), rgba(46, 20, 10, .6)); }
+.proximamente-contenido { position: relative; max-width: 760px; }
+.proximamente h1 { color: var(--blanco); font-size: clamp(2.2rem, 6vw, 4.2rem); margin: 18px 0 14px; }
+.proximamente .botones { justify-content: center; }
+.proximamente .nota { color: #DCE6F5; margin-top: 28px; }
+.proximamente .redes { justify-content: center; }
+
+
+/* ---------- BANNER DE COOKIES (js/cookies.js) ---------- */
+.boton-borde-azul { background: transparent; color: var(--azul-oscuro); border-color: var(--azul); }
+.boton-borde-azul:hover { background: var(--azul); color: var(--blanco); }
+
+.cookies-banner {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90;
+    max-width: 1100px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px;
+    padding: 20px 24px;
+    background: var(--blanco); color: var(--texto);
+    border-radius: var(--redondeo); border-top: 5px solid var(--naranja);
+    box-shadow: 0 18px 50px rgba(12, 42, 85, .3);
+    transform: translateY(140%); opacity: 0; visibility: hidden;
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .4s, visibility 0s .6s;
+}
+.cookies-banner.abierto { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+.cookies-texto { flex: 1 1 380px; min-width: 0; }
+.cookies-texto strong { display: block; font-family: var(--letra-titulos); color: var(--azul-oscuro); font-size: 1.02rem; margin-bottom: 4px; }
+.cookies-texto p { margin: 0; font-size: .95rem; color: var(--texto-suave); }
+.cookies-botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.cookies-botones .boton { padding: 11px 20px; font-size: .95rem; }
+/* Mientras está el banner, la barra de "Inscríbete" del móvil se esconde para no taparlo */
+body.con-banner-cookies .barra-reserva { display: none; }
+body.con-banner-cookies .volver-arriba { bottom: 190px; }
+
+.cookies-panel { position: fixed; inset: 0; z-index: 110; background: rgba(12, 20, 35, .6); display: grid; place-items: center; padding: 20px; }
+.cookies-panel[hidden] { display: none; }
+.cookies-caja { background: var(--blanco); color: var(--texto); border-radius: var(--redondeo); padding: 30px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, .4); }
+.cookies-caja h2 { font-size: 1.4rem; }
+.cookies-caja > p { color: var(--texto-suave); }
+.cookies-opcion { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 0; border-top: 1px solid var(--linea); cursor: pointer; }
+.cookies-opcion p { margin: 4px 0 0; font-size: .9rem; color: var(--texto-suave); }
+.cookies-opcion strong { color: var(--azul-oscuro); }
+.cookies-siempre { flex: none; font-size: .85rem; font-weight: 600; color: var(--azul); background: var(--beige); padding: 4px 12px; border-radius: 999px; }
+.cookies-caja .cookies-botones { margin-top: 18px; justify-content: flex-end; }
+
+/* Interruptor (un checkbox con forma de botón deslizante) */
+.interruptor { appearance: none; -webkit-appearance: none; flex: none; width: 50px; height: 28px; border-radius: 999px; background: var(--linea); position: relative; cursor: pointer; transition: background .25s; }
+.interruptor::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--blanco); box-shadow: 0 1px 4px rgba(0, 0, 0, .25); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.interruptor:checked { background: var(--naranja); }
+.interruptor:checked::after { transform: translateX(22px); }
+
+/* Avisos cuando el contenido externo está bloqueado */
+.bloqueo-externo { background: var(--beige); border: 2px dashed var(--azul); border-radius: var(--redondeo); padding: 28px; text-align: center; }
+.bloqueo-externo[hidden] { display: none; }
+.bloqueo-externo .botones { justify-content: center; }
+.video:has(.video-permiso) button::after { display: none; }   /* que el botón de play no tape el aviso */
+.video-permiso { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; background: rgba(12, 42, 85, .9); color: var(--blanco); }
+.video-permiso p { margin: 0; font-size: .95rem; }
+.video-permiso a { color: var(--blanco); font-size: .9rem; }
+
+@media (max-width: 560px) {
+    .cookies-banner { left: 10px; right: 10px; bottom: 10px; padding: 18px; }
+    .cookies-botones { width: 100%; }
+    .cookies-botones .boton { flex: 1 1 auto; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .cookies-banner { transition: none; } }
+
+
+/* ---------- Tabla de cookies (cookies.html) ----------
+   En el móvil, la tabla se desliza de lado dentro de su caja: la página no se ensancha. */
+.tabla-cookies-caja { overflow-x: auto; margin: 16px 0; border: 1px solid var(--linea); border-radius: 14px; }
+.tabla-cookies { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .92rem; }
+.tabla-cookies caption { text-align: left; padding: 12px 16px; font-weight: 600; color: var(--azul-oscuro); }
+.tabla-cookies th, .tabla-cookies td { padding: 10px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--linea); }
+.tabla-cookies thead th { background: var(--azul-oscuro); color: var(--blanco); font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
+.tabla-cookies .grupo-tabla th { background: var(--beige); color: var(--naranja-oscuro); font-size: .85rem; }
+.tabla-cookies code { font-size: .85rem; background: var(--beige); padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+
+
+/* ---------- Edición 2027: banda "Espíritu del evento" más delgada
+   y cinta de solidaridad más alta ---------- */
+.seccion-delgada { padding: 44px 0; }
+.seccion-delgada h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 10px; }
+.seccion-delgada .texto-grande { margin: 0; font-size: 1.05rem; }
+.foto-completa.cinta-ancha { height: clamp(380px, 68vh, 620px); }
+
+
+/* ---------- MomiosTV: vídeos verticales HD ----------
+   Cinco columnas en ordenador; en el móvil se deslizan de lado (como las historias de Instagram). */
+.videos-raid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.video-raid { margin: 0; }
+.video-raid video {
+    display: block; width: 100%; aspect-ratio: 9 / 16; max-width: 100%;
+    object-fit: cover; background: var(--azul-noche);
+    border-radius: 16px; border: 3px solid var(--blanco);
+    box-shadow: 0 12px 30px rgba(12, 42, 85, .2);
+    transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s;
+}
+.video-raid:hover video { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(12, 42, 85, .28); }
+.video-raid figcaption { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-weight: 600; color: var(--azul-oscuro); line-height: 1.25; }
+.video-raid figcaption span { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--naranja); color: var(--blanco); font-size: .85rem; }
+@media (max-width: 900px) {
+    .videos-raid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+    .video-raid { flex: 0 0 62%; scroll-snap-align: start; }
+}

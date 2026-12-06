@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Preguntas frecuentes · Momios Raid</title>
+    <meta name="description" content="Todo lo que necesitas saber antes de apuntarte al Momios Raid: quién puede participar, qué incluye, cómo pagar, documentación, vehículo y más.">
+    <link rel="icon" href="fotos/logo-web.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- v2: mejoras de usabilidad (heurísticas de Nielsen) -->
+    <link rel="stylesheet" href="css/v2.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body data-pagina="preguntas">
+    <header class="cabecera" id="cabecera"></header>
+
+    <main>
+        <section class="banner" style="background-image: url('fotos/paisaje-roca.jpg');">
+            <div class="contenedor">
+                <p class="etiqueta">Antes de reservar</p>
+                <h1>Preguntas frecuentes</h1>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="contenedor estrecho">
+
+                <!-- v2 · H7 y H10: buscador e índice para llegar rápido a la respuesta -->
+                <div class="buscador" role="search">
+                    <label for="buscar-preguntas" class="oculto">Buscar en las preguntas</label>
+                    <input id="buscar-preguntas" type="search" placeholder="Busca: pago, menores, avería, documentación…" autocomplete="off">
+                    <button class="boton boton-azul boton-pequeno" id="abrir-todas" type="button">Abrir todas</button>
+                </div>
+                <p class="nota" id="resultado-busqueda" aria-live="polite" style="margin-top: -14px;"></p>
+                <nav class="indice-preguntas" aria-label="Temas">
+                    <a href="#participar">Participar</a><a href="#incluye">Qué incluye</a><a href="#preparacion">Preparación</a><a href="#durante">Durante el raid</a><a href="#solidaridad">Solidaridad</a>
+                </nav>
+                <!-- v2 · H9: si no hay resultados, decimos qué hacer -->
+                <div class="sin-resultados" id="sin-resultados" hidden>
+                    <p><strong>No hemos encontrado esa pregunta.</strong></p>
+                    <p style="margin: 0;">Prueba con otra palabra o <a href="contacto.html">escríbenos</a> y te respondemos.</p>
+                </div>
+                <!-- Grupo 1 -->
+                <div class="grupo-preguntas" id="participar">
+                    <h2>Participar</h2>
+                    <div class="preguntas">
+                        <details>
+                            <summary>¿Quién puede participar?</summary>
+                            <p>Cualquier persona adulta con carnet de conducir en vigor, tenga experiencia o no. Si buscas una aventura nueva y emocionante, este es tu sitio.</p>
+                        </details>
+                        <details>
+                            <summary>¿Pueden ir menores?</summary>
+                            <p>Sí, como acompañantes, siempre que uno de los adultos sea su padre o su madre. Hay que consultarlo antes con la organización para valorar cada caso. Este raid es una aventura para todos, y si lo vives en familia, mejor.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cuánto cuesta la inscripción?</summary>
+                            <p>2.100 € para dos momios y su vehículo, y 850 € por cada persona adicional en el mismo coche. Más detalles en <a href="inscripciones.html">Inscripciones</a>. Los precios son aceptando la publicidad de los patrocinadores (puertas delanteras y parasol a disposición de la organización).</p>
+                        </details>
+                        <details>
+                            <summary>¿Cómo puedo pagar?</summary>
+                            <p>Te contactamos en cuanto hagas la inscripción. Todos los pagos son por transferencia y tienes varias opciones:</p>
+                            <ul>
+                                <li>Un pago por el total de la inscripción.</li>
+                                <li>Un pago inicial del 50 % y el resto antes de la fecha límite.</li>
+                                <li>Un pago inicial mínimo y el resto como prefieras, antes de la fecha límite.</li>
+                            </ul>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Grupo 2 -->
+                <div class="grupo-preguntas" id="incluye">
+                    <h2>Qué incluye</h2>
+                    <div class="preguntas">
+                        <details>
+                            <summary>¿Qué incluye la inscripción?</summary>
+                            <ul>
+                                <li>Ferry de ida y vuelta (2 momios + coche).</li>
+                                <li>Alojamiento en hoteles o riads en media pensión (desayuno, cena y cena fiesta de despedida).</li>
+                                <li>Roadbook digital y en papel.</li>
+                                <li>Navegación gestionada por un equipo profesional de rally.</li>
+                                <li>Seguimiento online en tiempo real.</li>
+                                <li>Seguro de viaje personal y seguro de responsabilidad civil.</li>
+                                <li>Asistencia mecánica básica en etapas y remolque hasta carretera.</li>
+                                <li>Recuerdo de la prueba, adhesivos y placa dorsal.</li>
+                                <li>Trofeos por clasificación y por participación.</li>
+                                <li>Pack de bienvenida.</li>
+                            </ul>
+                        </details>
+                        <details>
+                            <summary>¿Qué no incluye?</summary>
+                            <ul>
+                                <li>Combustible, peajes y gastos personales.</li>
+                                <li>Alquiler del sistema de geolocalización (obligatorio y gestionado por la organización, unos 100 €).</li>
+                                <li>Comida durante el raid.</li>
+                                <li>Bebidas en los hoteles.</li>
+                            </ul>
+                        </details>
+                        <details>
+                            <summary>¿Dónde dormiremos?</summary>
+                            <p>La organización reserva hoteles para todos los participantes.</p>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Grupo 3 -->
+                <div class="grupo-preguntas" id="preparacion">
+                    <h2>Preparación</h2>
+                    <div class="preguntas">
+                        <details>
+                            <summary>¿Qué documentación debo llevar?</summary>
+                            <ul>
+                                <li>Pasaporte con al menos 2 meses de vigencia después de las fechas del viaje.</li>
+                                <li>Carnet de conducir.</li>
+                                <li>Permiso de circulación y ficha técnica del vehículo.</li>
+                                <li>Carta verde del seguro (ya no es de color verde).</li>
+                                <li>Si el vehículo no es tuyo, autorización original del propietario para entrar en un país de fuera de la Unión Europea.</li>
+                            </ul>
+                        </details>
+                        <details>
+                            <summary>¿Qué debemos llevar los momios?</summary>
+                            <ul>
+                                <li>Al menos 2 litros de agua por participante y día.</li>
+                                <li>Dos móviles por equipo, uno con tarjeta marroquí.</li>
+                                <li>Ropa de abrigo y productos de higiene.</li>
+                                <li>Botiquín: aspirinas, paracetamol o similar, antiinflamatorio, protector solar y labial, antidiarreicos (por si las moscas), desinfectante, vendas, esparadrapo… Mejor que sobre a que falte.</li>
+                                <li>Linternas frontales.</li>
+                            </ul>
+                        </details>
+                        <details>
+                            <summary>¿Y mi vehículo?</summary>
+                            <p>Consulta la lista completa de material obligatorio en las <a href="normas.html">normas de participación</a>. En resumen: neumáticos off-road y dos de repuesto, emisora CB, cámara delantera, extintor, cubrecárter, eslingas y grilletes, planchas, enganches, pala, garrafa, triángulos, toma de 12 V y compresor.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cuánto dinero debo llevar?</summary>
+                            <p>Depende de tus gastos, del consumo de tu coche y de los regalos que quieras comprar. La moneda es el dírham: puedes cambiar euros en la frontera o en las ciudades que visitaremos. Lleva efectivo, porque en muchos sitios solo aceptan metálico. No te traigas dírhams de vuelta: fuera de Marruecos valen muy poco.</p>
+                        </details>
+                        <details>
+                            <summary>¿Qué clima hace en Marruecos?</summary>
+                            <p>Muy parecido al sur de España. En el norte, como en Andalucía; en el centro, el este y el oeste, cálido de día y fresco de noche. De día puedes ir en manga corta, pero por la noche necesitarás abrigarte.</p>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Grupo 4 -->
+                <div class="grupo-preguntas" id="durante">
+                    <h2>Durante el raid</h2>
+                    <div class="preguntas">
+                        <details>
+                            <summary>¿Es difícil repostar en Marruecos?</summary>
+                            <p>La organización marca repostajes recomendados para que no tengas problemas. Además, Marruecos está lleno de gasolineras.</p>
+                        </details>
+                        <details>
+                            <summary>¿Qué pasa si me pierdo?</summary>
+                            <p>Puede pasar, pero el diseño de las etapas lo hace muy difícil. Además, todos los participantes llevan un localizador GPS, así que la organización sabe dónde estáis en todo momento, y un botón de ayuda para pedir asistencia. Tu seguridad es lo principal.</p>
+                        </details>
+                        <details>
+                            <summary>¿Qué pasa si me quedo sin vehículo en una etapa?</summary>
+                            <p>Si la avería es en autopista o carretera asfaltada, la organización no puede dar asistencia directa: necesitarás tu seguro para llevar el coche al taller, y después podrás seguir la ruta.</p>
+                            <p>Si es en pista, el vehículo de asistencia de la organización lleva mecánicos que intentarán solucionarlo. Si no es posible, te remolcará hasta el taller más cercano o la carretera más próxima, donde tendrás que pedir una grúa a tu seguro.</p>
+                        </details>
+                        <details>
+                            <summary>¿Y si el coche no tiene arreglo?</summary>
+                            <p>Los mecánicos marroquíes son unos cracks, pero si ni ellos pueden, toca mantener la calma y disfrutar. No se puede abandonar el coche en Marruecos: el conductor debe sacarlo del país, con la grúa del seguro u otra opción. Mientras, puedes ir con otros participantes si hay sitio, alquilar un coche o coger un taxi. Te ayudaremos en todo lo que podamos para que termines el raid.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cómo funciona la clasificación Momi@s?</summary>
+                            <p>Se decide por la distancia recorrida: gana el equipo que llegue a Fez habiendo hecho menos kilómetros, demostrando buena orientación y buen uso del roadbook. Hay premio para el 1.º, el 2.º y el 3.º.</p>
+                        </details>
+                        <details>
+                            <summary>¿Y cuando la aventura se termine?</summary>
+                            <p>Tras cruzar la meta en Fez, esa noche entregamos los trofeos en una cena todos juntos con fiesta de despedida, y el raid termina. Después puedes volver a España o quedarte unos días más en Marruecos (te lo recomendamos): el billete de vuelta está abierto y puedes coger el ferry en Tánger Med hasta un mes después.</p>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Grupo 5 -->
+                <div class="grupo-preguntas" id="solidaridad">
+                    <h2>Solidaridad</h2>
+                    <div class="preguntas">
+                        <details>
+                            <summary>¿Cómo funciona la parte solidaria?</summary>
+                            <p>La solidaridad es uno de los grandes valores de Momios Raid. Cada equipo aporta 20 kilos de material para asociaciones, escuelas o aldeas de zonas remotas del desierto. Puede ser humanitario (ropa, zapatos, juguetes…) o escolar (libretas, lápices, mochilas…).</p>
+                            <p>Además, nos coordinamos con Cáritas de la localidad de las verificaciones para entregar 15 kg de alimentos no perecederos.</p>
+                        </details>
+                    </div>
+                </div>
+
+                <p class="nota">¿No encuentras tu pregunta? <a href="contacto.html">Escríbenos</a>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie" id="pie"></footer>
+    <script src="js/web.js"></script>
+    <script src="js/v2.js"></script>
+    <!-- Banner de cookies y bloqueo del contenido externo hasta que se acepte -->
+    <script src="js/cookies.js"></script>
+</body>
+
+</html>
