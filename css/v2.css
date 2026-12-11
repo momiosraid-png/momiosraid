@@ -475,7 +475,7 @@ mark { background: #FFE08A; color: inherit; padding: 0 2px; border-radius: 3px; 
 }
 .cabecera .menu a.activo::after, .cabecera .menu a:not(.boton):hover::after { background: var(--naranja); }
 
-@media (max-width: 1400px) {
+@media (max-width: 1260px) {
     /* En el móvil el efecto cristal "encierra" al menú desplegable, así que usamos azul casi opaco */
     .cabecera.con-fondo, .cabecera.menu-abierto { background: rgba(18, 62, 122, .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .menu { background: var(--azul-oscuro); color: var(--blanco); }
@@ -709,4 +709,10 @@ body.con-banner-cookies .volver-arriba { bottom: 190px; }
 @media (min-width: 1401px) and (max-width: 1600px) {
     .menu { gap: 18px; }
     .menu a:not(.boton) { font-size: 16px; }
+}
+
+/* Menú completo también en portátiles (1261–1400 px): letra y separación algo menores */
+@media (min-width: 1261px) and (max-width: 1400px) {
+    .menu { gap: 13px; }
+    .menu a:not(.boton) { font-size: 15px; }
 }

@@ -515,7 +515,7 @@ p { margin: 0 0 14px; }
 
 
 /* ---------- 22. MÓVIL Y TABLET ---------- */
-@media (max-width: 1400px) {
+@media (max-width: 1260px) {
     .boton-menu { display: flex; flex-direction: column; gap: 5px; background: none; border: 0; padding: 8px; cursor: pointer; color: inherit; }
     .boton-menu span { width: 26px; height: 3px; background: currentColor; border-radius: 2px; transition: transform .3s, opacity .3s; }
     .menu-abierto .boton-menu span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
