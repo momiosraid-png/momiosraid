@@ -1,0 +1,132 @@
+/* =====================================================================
+   RALLYTRACKER · estilos de la página rallytracker.html
+   Usa los mismos colores y letras que el resto de la web (variables de estilos.css).
+   ===================================================================== */
+
+/* ---------- Portada con la demostración en directo detrás ---------- */
+.rt-portada { position: relative; isolation: isolate; min-height: 100vh; display: flex; align-items: center; background: var(--azul-noche); color: #DCE6F5; overflow: hidden; }
+#mapa-demo { position: absolute; inset: 0; z-index: 0; background: var(--azul-noche); }
+#mapa-demo .leaflet-tile-pane { filter: saturate(1.1) contrast(1.05); }
+/* Velo azul: oscurece la izquierda (donde está el texto) y deja ver los coches a la derecha */
+.rt-portada-velo { position: absolute; inset: 0; z-index: 400; pointer-events: none;
+    background: linear-gradient(90deg, rgba(12, 42, 85, .96) 0%, rgba(12, 42, 85, .85) 35%, rgba(12, 42, 85, .2) 65%, rgba(12, 42, 85, .05) 100%),
+                linear-gradient(0deg, rgba(12, 42, 85, .7), transparent 30%); }
+.rt-portada-texto { position: relative; z-index: 500; padding-top: 120px; padding-bottom: 80px; }
+.rt-portada-texto > * { max-width: 560px; }
+.rt-portada h1 { color: var(--blanco); font-size: clamp(2.1rem, 10.5vw, 5.6rem); font-weight: 800; line-height: 1; margin: 10px 0 18px; }
+.rt-portada h1 span { color: var(--naranja); }
+.rt-portada .subtitulo { font-size: 1.2rem; line-height: 1.6; }
+.rt-portada .botones { margin-top: 26px; }
+/* La portada entra por partes al cargar */
+.rt-portada-texto > * { animation: subir 1s cubic-bezier(.2, .7, .2, 1) both; }
+.rt-portada-texto > :nth-child(2) { animation-delay: .12s; }
+.rt-portada-texto > :nth-child(3) { animation-delay: .24s; }
+.rt-portada-texto > :nth-child(4) { animation-delay: .36s; }
+.rt-directo { display: inline-flex; align-items: center; gap: 10px; color: var(--arena); }
+.rt-aviso-demo { position: absolute; z-index: 500; right: 18px; bottom: 26px; margin: 0; font-size: .8rem; color: var(--blanco); background: rgba(12, 42, 85, .7); padding: 6px 12px; border-radius: 999px; }
+#mapa-demo .leaflet-control-attribution { font-size: 10px; }
+
+/* Punto rojo de "en directo" que late */
+.rt-punto-vivo { position: relative; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #FF3B30; }
+.rt-punto-vivo::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #FF3B30; animation: latido 1.6s ease-out infinite; }
+
+/* Coches de la demostración: círculo con el dorsal */
+.rt-coche { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--color); color: var(--blanco); font: 700 .78rem var(--letra-texto); border: 3px solid var(--blanco); box-shadow: 0 4px 14px rgba(0, 0, 0, .45); }
+.rt-coche::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--color); opacity: .6; animation: latido 2.2s ease-out infinite; }
+.rt-coche.staff { border-radius: 9px; }
+
+
+/* ---------- Cifras rápidas ---------- */
+.rt-cifras { background: var(--naranja); color: var(--blanco); padding: 34px 0; }
+.rt-cifras-fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.rt-cifras strong { display: block; font-family: var(--letra-titulos); font-size: clamp(1.2rem, 2.4vw, 1.7rem); }
+.rt-cifras span { font-size: .98rem; opacity: .92; }
+.rt-cifras-fila > :nth-child(2) { transition-delay: .08s; }
+.rt-cifras-fila > :nth-child(3) { transition-delay: .16s; }
+.rt-cifras-fila > :nth-child(4) { transition-delay: .24s; }
+
+
+/* ---------- Funciones ---------- */
+.rt-funciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.rt-funcion { background: var(--blanco); border-radius: 20px; padding: 28px; border: 1px solid rgba(18, 62, 122, .1); box-shadow: 0 12px 30px rgba(18, 62, 122, .06); transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s, border-color .5s; }
+.rt-funcion:hover { transform: translateY(-8px); box-shadow: 0 22px 50px rgba(18, 62, 122, .14); border-color: var(--naranja); }
+.rt-funcion svg { width: 52px; height: 52px; padding: 12px; border-radius: 14px; background: var(--beige); fill: none; stroke: var(--naranja); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: background .4s, stroke .4s, transform .5s; }
+.rt-funcion:hover svg { background: var(--naranja); stroke: var(--blanco); transform: rotate(-6deg) scale(1.05); }
+.rt-funcion h3 { margin: 18px 0 8px; font-size: 1.15rem; }
+.rt-funcion p { margin: 0; }
+.rt-funciones > :nth-child(3n+2) { transition-delay: .08s; }
+.rt-funciones > :nth-child(3n) { transition-delay: .16s; }
+
+
+/* ---------- Para quién ---------- */
+.rt-quienes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.rt-quien figure { margin: 0 0 16px; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; }
+.rt-quien img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.rt-quien:hover img { transform: scale(1.06); }
+/* Las fotos se descubren como una cortina al aparecer */
+.js .rt-quien.aparece img { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s cubic-bezier(.2, .7, .2, 1) .15s, transform .8s; }
+.js .rt-quien.aparece.visible img { clip-path: inset(0 0 0 0); }
+.rt-quien h3 { margin: 0 0 6px; }
+.rt-quienes > :nth-child(2) { transition-delay: .1s; }
+.rt-quienes > :nth-child(3) { transition-delay: .2s; }
+
+
+/* ---------- Ejemplo de punto de control ---------- */
+.rt-control { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; }
+.rt-pasos-caja { background: var(--blanco); border-radius: 22px; box-shadow: 0 30px 70px rgba(18, 62, 122, .16); overflow: hidden; border: 1px solid rgba(18, 62, 122, .08); }
+.rt-pasos-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; background: var(--azul-noche); color: var(--blanco); font-weight: 600; }
+.rt-actualizado { display: inline-flex; align-items: center; gap: 10px; font-size: .85rem; font-weight: 500; color: #DCE6F5; }
+.rt-pasos { list-style: none; margin: 0; padding: 8px 0; }
+.rt-pasos li { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 12px; padding: 14px 22px; border-bottom: 1px solid rgba(18, 62, 122, .08); }
+.rt-pasos li:last-child { border-bottom: 0; }
+.rt-pasos b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--beige); color: var(--azul-oscuro); font-family: var(--letra-titulos); font-size: .85rem; }
+.rt-pasos li:first-child b { background: var(--naranja); color: var(--blanco); }
+.rt-pasos em { font-style: normal; font-weight: 600; color: var(--azul-oscuro); font-variant-numeric: tabular-nums; }
+/* Las filas entran una a una, como si fueran llegando los equipos */
+.js .rt-pasos-caja.aparece .rt-pasos li { opacity: 0; transform: translateX(30px); transition: opacity .6s, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .rt-pasos-caja.aparece.visible .rt-pasos li { opacity: 1; transform: none; }
+.rt-pasos li:nth-child(1) { transition-delay: .5s !important; }
+.rt-pasos li:nth-child(2) { transition-delay: 1s !important; }
+.rt-pasos li:nth-child(3) { transition-delay: 1.5s !important; }
+.rt-pasos li:nth-child(4) { transition-delay: 2s !important; }
+
+
+/* ---------- Precios ---------- */
+.rt-precios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; max-width: 900px; margin: 0 auto; }
+.rt-precio { position: relative; background: var(--blanco); color: var(--texto); border-radius: 24px; padding: 34px 32px; box-shadow: 0 24px 60px rgba(0, 0, 0, .2); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.rt-precio:hover { transform: translateY(-8px); }
+.rt-precio h3 { color: var(--azul-oscuro); margin: 8px 0 0; }
+.rt-insignia { display: inline-block; margin: 0; padding: 5px 14px; border-radius: 999px; background: var(--beige); color: var(--naranja-oscuro); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.rt-cantidad { font-family: var(--letra-titulos); font-weight: 800; font-size: clamp(2.6rem, 6vw, 3.6rem); color: var(--naranja); margin: 6px 0 10px; line-height: 1.1; }
+.rt-cantidad span { font-family: var(--letra-texto, inherit); font-weight: 600; font-size: 1rem; color: inherit; opacity: .75; }
+.rt-precio ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.rt-precio li { position: relative; padding-left: 30px; }
+.rt-precio li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--naranja); color: var(--blanco); font-size: .75rem; display: grid; place-items: center; }
+.rt-precio-destacado { border: 3px solid var(--naranja); }
+.rt-precio-destacado .rt-insignia { background: var(--naranja); color: var(--blanco); }
+.rt-precios > :nth-child(2) { transition-delay: .12s; }
+.rt-precios-uno { grid-template-columns: 1fr; max-width: 980px; }
+.rt-precio-horizontal { display: grid; grid-template-columns: 42% 1fr; padding: 0; overflow: hidden; }
+.rt-precio-foto { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+.rt-precio-cuerpo { padding: 28px 32px; }
+.rt-precio-horizontal ul { grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+@media (max-width: 760px) {
+    .rt-precio-horizontal { grid-template-columns: 1fr; }
+    .rt-precio-foto { height: 200px; min-height: 0; }
+    .rt-precio-horizontal ul { grid-template-columns: 1fr; }
+}
+.rt-nota-precios { text-align: center; color: #DCE6F5; margin-top: 26px; }
+.rt-centrado { justify-content: center; }
+
+
+/* ---------- Móvil ---------- */
+@media (max-width: 900px) {
+    .rt-portada { min-height: 92vh; align-items: flex-end; }
+    .rt-portada-velo { background: linear-gradient(0deg, rgba(12, 42, 85, .97) 0%, rgba(12, 42, 85, .85) 45%, rgba(12, 42, 85, .1) 80%); }
+    .rt-portada-texto { padding-bottom: 70px; }
+    .rt-aviso-demo { top: 84px; bottom: auto; right: 12px; font-size: .72rem; }
+    .rt-cifras-fila { grid-template-columns: 1fr 1fr; }
+    .rt-funciones, .rt-quienes, .rt-control, .rt-precios { grid-template-columns: 1fr; }
+    .rt-control { gap: 28px; }
+    .rt-pasos li { padding: 12px 14px; grid-template-columns: 38px 1fr; font-size: .92rem; }
+}

@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="css/estilos.css">
     <!-- v2: mejoras de usabilidad (heurísticas de Nielsen) -->
-    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/v2.css?v=20261211b">
     <script>document.documentElement.classList.add("js");</script>
 </head>
 
@@ -65,56 +65,52 @@
             </div>
         </section>
 
-        <!-- ============ RECORRIDO CON SCROLL (lo que más impacto debe causar) ============
-             A la derecha, el mapa de satélite se queda fijo mientras bajas.
-             A la izquierda, cada etapa se destaca al llegar al centro y el mapa vuela hasta ella.
-             data-etapa: -1 = ruta completa, 0…5 = etapas. data-foto: la foto pequeña que acompaña. -->
-        <section class="ruta-scroll" id="recorrido">
-            <div class="contenedor ruta-grid">
-                <div class="ruta-pasos">
-                    <div class="paso-ruta paso-intro" data-etapa="-1" data-foto="fotos/galeria-2025/mini/raid-2025-003.jpg" data-foto-alt="Coches del Momios Raid en la pista">
-                        <p class="etiqueta">12–18 marzo 2027 · Marruecos</p>
-                        <h2>Recorrido 2027</h2>
-                        <p class="texto-grande">Seis etapas desde la costa hasta las dunas del Erg Chebbi, y vuelta por el Atlas Medio hasta Fez.</p>
-                        <p class="ruta-pista">Baja para recorrerlo etapa a etapa ↓</p>
-                    </div>
-                    <div class="paso-ruta" data-etapa="0" data-foto="fotos/coche-atardecer.jpg" data-foto-alt="Land Rover cargado en carretera al atardecer">
-                        <span class="paso-num">01</span><h3>Nador → Bouarfa</h3>
-                        <p>Desembarcamos en Nador y ponemos rumbo al sur por el oriente marroquí. Primer contacto con las pistas.</p>
-                    </div>
-                    <div class="paso-ruta" data-etapa="1" data-foto="fotos/paisaje-roca.jpg" data-foto-alt="Llanura desértica inmensa vista desde una ladera">
-                        <span class="paso-num">02</span><h3>Bouarfa → Er-Rachidia</h3>
-                        <p>Pistas hacia el oeste entre llanuras infinitas, camino del valle del Ziz.</p>
-                    </div>
-                    <div class="paso-ruta" data-etapa="2" data-foto="fotos/dunas-desierto.jpg" data-foto-alt="Dunas anaranjadas con huellas de coches">
-                        <span class="paso-num">03</span><h3>Er-Rachidia → Merzouga</h3>
-                        <p>Bajamos hacia el Erg Chebbi. Aparecen las primeras dunas.</p>
-                    </div>
-                    <div class="paso-ruta" data-etapa="3" data-foto="fotos/galeria-2025/mini/raid-2025-001.jpg" data-foto-alt="Participantes sacando un coche de la arena tirando de una cuerda">
-                        <span class="paso-num">04</span><h3>Merzouga → Merzouga</h3>
-                        <p>Etapa en bucle entre dunas. El día más arenoso: planchas, pala y trabajo en equipo.</p>
-                    </div>
-                    <div class="paso-ruta" data-etapa="4" data-foto="fotos/fondo-rocoso.jpg" data-foto-alt="Carretera de montaña entre paredes de roca rojiza">
-                        <span class="paso-num">05</span><h3>Merzouga → Midelt</h3>
-                        <p>Dejamos la arena y subimos hacia el Atlas Medio entre cañones de roca.</p>
-                    </div>
-                    <div class="paso-ruta" data-etapa="5" data-foto="fotos/foto-grupal.jpg" data-foto-alt="Participantes celebrando en lo alto de una duna">
-                        <span class="paso-num">06</span><h3>Midelt → Fez</h3>
-                        <p>Última etapa. Meta en Fez, entrega de trofeos y cena de despedida.</p>
-                        <div class="botones"><a class="boton boton-naranja" href="edicion-2027.html">Ver todos los detalles</a></div>
-                    </div>
-                </div>
+        <!-- ============ RECORRIDO "DE VIAJE" (inspirado en la página de ingredientes de Purito) ============
+             Al bajar, el mapa se queda quieto a pantalla completa y la ruta se va DIBUJANDO en naranja,
+             de ciudad en ciudad. En cada parada, la tarjeta de la izquierda cambia: foto, nombre y explicación.
+             Los datos de cada parada (coordenadas, textos, fotos y créditos) están en js/recorrido.js.
+             Sin JavaScript se ve la lista de paradas de abajo, una tras otra. -->
+        <section class="viaje" id="recorrido" aria-labelledby="titulo-viaje">
+            <div class="viaje-banda">
+            <div class="contenedor viaje-cabeza aparece">
+                <p class="etiqueta">12–18 marzo 2027 · Marruecos</p>
+                <h2 id="titulo-viaje">El recorrido, parada a parada</h2>
+                <p class="texto-grande">Siete paradas desde la costa mediterránea hasta las dunas del Erg Chebbi, y vuelta por el Atlas Medio hasta Fez. Baja despacio: la ruta se dibuja contigo.</p>
+                <a class="saltar-viaje" href="#despues-viaje">Saltar el recorrido ↓</a>
+            </div>
+            </div>
 
-                <div class="ruta-fija">
-                    <div class="ruta-mapa">
-                        <div id="mapa-scroll" role="img" aria-label="Mapa de satélite de la ruta del Momios Raid 2027"></div>
-                        <p class="ruta-indicador"><span id="etapa-actual">Ruta completa</span></p>
-                        <figure class="ruta-foto"><img id="foto-etapa" src="fotos/galeria-2025/mini/raid-2025-003.jpg" alt="Coches del Momios Raid en la pista"></figure>
-                        <div class="ruta-progreso" aria-hidden="true"><i></i></div>
-                    </div>
+            <div class="viaje-pista">
+                <div class="viaje-fijo">
+                    <div id="mapa-viaje" role="img" aria-label="Mapa del recorrido del Momios Raid 2027, de Nador a Fez"></div>
+                    <!-- Tarjeta de la parada actual (la rellena js/recorrido.js) -->
+                    <article class="viaje-tarjeta" aria-live="polite">
+                        <div class="viaje-foto"></div>
+                        <div class="viaje-texto">
+                            <p class="viaje-etapa"></p>
+                            <h3 class="viaje-ciudad"></h3>
+                            <p class="viaje-descripcion"></p>
+                            <p class="viaje-credito"></p>
+                        </div>
+                    </article>
+                    <!-- Puntos de progreso: se pueden pulsar para ir a cada parada -->
+                    <nav class="viaje-puntos" aria-label="Paradas del recorrido"></nav>
                 </div>
             </div>
-            <p class="contenedor nota" style="margin-top: 0;">Trazado orientativo entre ciudades. Etapas sujetas a cambios hasta su publicación definitiva.</p>
+            <p class="contenedor nota viaje-nota" id="despues-viaje">Trazado orientativo entre ciudades. Etapas sujetas a cambios hasta su publicación definitiva. <a href="edicion-2027.html">Ver el mapa de satélite y los detalles →</a></p>
+        </section>
+
+        <!-- ============ RALLYTRACKER: aviso breve que lleva a su página ============ -->
+        <section class="seccion aviso-rallytracker">
+            <div class="contenedor aviso-rt-caja aparece">
+                <div>
+                    <p class="etiqueta">Nuevo · Seguimiento en directo</p>
+                    <h2>RallyTracker</h2>
+                    <p class="texto-grande">Mientras recorréis Marruecos, familia y amigos ven en el mapa dónde está cada equipo, en tiempo real.</p>
+                    <div class="botones"><a class="boton boton-naranja" href="rallytracker.html">Descubrir RallyTracker</a></div>
+                </div>
+                <div class="aviso-rt-radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+            </div>
         </section>
 
         <!-- ============ 2. TRES CLAVES: cada tarjeta lleva a su página ============ -->
@@ -134,7 +130,7 @@
                         </div>
                     </article>
                     <article class="clave aparece">
-                        <img src="fotos/galeria-2025/mini/raid-2025-005.jpg" alt="Cena de grupo en un hotel marroquí" loading="lazy">
+                        <img src="fotos/2026/hotel-piscina.jpg" alt="Piscina de uno de los hoteles del raid" loading="lazy">
                         <div>
                             <h3>Todo organizado</h3>
                             <p>Ferry, hoteles en media pensión, seguros, asistencia mecánica y seguimiento GPS. Tú solo conduces.</p>
@@ -142,7 +138,7 @@
                         </div>
                     </article>
                     <article class="clave aparece">
-                        <img src="fotos/equipo/equipo-2025-mini.jpg" alt="Equipo Momios 2025" loading="lazy">
+                        <img src="fotos/2026/solidaridad-aldea.jpg" alt="Participante del raid con una mujer y sus hijos en una aldea" loading="lazy">
                         <div>
                             <h3>Sin ánimo de lucro</h3>
                             <p>Un grupo de amigos de la Vega Baja que organiza el raid por amor a la aventura y a la solidaridad.</p>
@@ -168,16 +164,14 @@
                             <li>Ferry ida y vuelta (2 personas + auto).</li>
                             <li>Alojamientos en Marruecos en hoteles o riad en media pensión (desayuno, cena y cena fiesta de despedida).</li>
                             <li>Rutas en digital y papel.</li>
-                            <li>Navegación gestionada por equipo profesional de rally.</li>
-                            <li>Balizas de seguimiento.</li>
+                            <li>Navegación gestionada por un equipo profesional.</li>
                             <li>Seguimiento online a tiempo real.</li>
                             <li>Información de trámites aduaneros.</li>
                             <li>Seguro de viaje personal a cada participante, con las mejores y más completas coberturas.</li>
                             <li>Asistencia mecánica en pista (averías leves).</li>
                             <li>Asistencia-rescate en etapas.</li>
-                            <li>Recuerdo de la prueba.</li>
-                            <li>Adhesivos y placa dorsal de la prueba.</li>
-                            <li>Trofeos por participación.</li>
+                            <li>Adhesivos y placa identificativa del raid.</li>
+                            <li>Recuerdo de participación para todos los equipos.</li>
                             <li>Pack de bienvenida.</li>
                         </ul>
                     </article>
@@ -204,7 +198,7 @@
                             <li>Combustible, peajes y gastos personales</li>
                             <li>Comidas durante el raid y bebidas en los hoteles</li>
                             <li>Geolocalización obligatoria
-                                <span class="ayuda" tabindex="0" data-ayuda="La gestiona la organización y cuesta unos 100 € por coche. Permite seguirte en tiempo real y pedir ayuda con un botón.">?</span>
+                                <span class="ayuda" tabindex="0" data-ayuda="Es RallyTracker: 100 € por equipo, con tarjeta de datos de 20 GB de Maroc Telecom. Se abona el día de las verificaciones y es obligatorio llevar una tablet y un teléfono Android. Permite seguirte en tiempo real.">?</span>
                             </li>
                         </ul>
                     </article>
@@ -216,7 +210,7 @@
         <section class="seccion">
             <div class="contenedor">
                 <div class="banda-foto aparece" style="margin-top: 0;">
-                    <img src="fotos/coches-atardecer.jpg" alt="Equipo remolcando un coche con una eslinga al atardecer" loading="lazy">
+                    <img src="fotos/2026/desatascando.jpg" alt="Participantes ayudando a sacar un coche de la arena" loading="lazy">
                     <div class="banda-texto">
                         <h2 style="font-size: 1.6rem;">¿Puedo participar?</h2>
                         <p>Sí, si eres mayor de edad y tienes carnet de conducir en vigor. Los menores pueden venir con su padre o su madre, previa consulta.</p>
@@ -229,7 +223,7 @@
         </section>
 
         <!-- ============ ¡SÉ UN MOMIO! (foto grande con frase) ============ -->
-        <section class="foto-completa foto-momio" style="background-image: url('fotos/foto-grupal.jpg');" role="img"
+        <section class="foto-completa foto-momio" style="background-image: url('fotos/2026/grupo-atardecer.jpg');" role="img"
             aria-label="Participantes del Momios Raid celebrando en lo alto de una duna">
             <div class="contenedor">
                 <p class="frase aparece">¡Sé un momio<br>del desierto!</p>
@@ -273,9 +267,9 @@
                     <h2>Así es un Momios Raid</h2>
                 </div>
                 <div class="galeria">
-                    <button class="g-ancha aparece"><img src="fotos/galeria-2025/mini/raid-2025-002.jpg" data-grande="fotos/galeria-2025/grande/raid-2025-002.jpg" alt="Participantes celebrando en lo alto de una duna" loading="lazy"></button>
-                    <button class="aparece"><img src="fotos/quads-atardecer.jpg" alt="Participante con casco en un quad sobre las dunas al atardecer" loading="lazy"></button>
-                    <button class="aparece"><img src="fotos/galeria-2025/mini/raid-2025-004.jpg" data-grande="fotos/galeria-2025/grande/raid-2025-004.jpg" alt="Todoterreno preparado para el raid, de noche" loading="lazy"></button>
+                    <button class="g-ancha aparece"><img src="fotos/2026/mini-arena.jpg" alt="Un Mini rojo levantando arena en una pista del desierto" loading="lazy"></button>
+                    <button class="aparece"><img src="fotos/2026/quad-atardecer.jpg" alt="Paseo en quad por las dunas mientras se pone el sol" loading="lazy"></button>
+                    <button class="aparece"><img src="fotos/2026/r4-noche.jpg" alt="Renault 4 del raid llegando al hotel de noche" loading="lazy"></button>
                 </div>
                 <div class="botones">
                     <a class="boton boton-azul" href="galeria.html">Ver las 141 fotos</a>
@@ -302,7 +296,7 @@
         </section>
 
         <!-- ============ CIERRE ============ -->
-        <section class="reserva" id="reservar" style="background-image: url('fotos/atardecer-desierto.jpg');">
+        <section class="reserva" id="reservar" style="background-image: url('fotos/2026/atardecer-dunas.jpg');">
             <div class="contenedor reserva-contenido aparece">
                 <p class="etiqueta">12–18 marzo 2027 · Nador → Fez</p>
                 <h2>¿Te vienes al desierto?</h2>
@@ -323,8 +317,10 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="js/web.js"></script>
+    <script src="js/web.js?v=20261211b"></script>
     <script src="js/v2.js"></script>
+    <!-- Recorrido de la portada, parada a parada -->
+    <script src="js/recorrido.js"></script>
     <!-- Banner de cookies y bloqueo del contenido externo hasta que se acepte -->
     <script src="js/cookies.js"></script>
 </body>

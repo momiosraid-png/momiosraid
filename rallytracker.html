@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RallyTracker · Seguimiento en directo · Momios Raid</title>
+    <meta name="description" content="RallyTracker: geolocalización en directo de los equipos del Momios Raid. Mapa en tiempo real, recorrido de cada día y perfil de cada etapa.">
+    <link rel="icon" href="fotos/logo-web.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <!-- Leaflet: el mapa de la demostración de la portada -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/v2.css?v=20261211b">
+    <!-- Estilos propios de esta página -->
+    <link rel="stylesheet" href="css/rallytracker.css?v=20261211">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body data-pagina="rallytracker">
+    <header class="cabecera" id="cabecera"></header>
+
+    <main>
+        <!-- ============ PORTADA: texto a la izquierda y, detrás, una DEMOSTRACIÓN en directo ============
+             Los coches del mapa son una simulación (js/rallytracker.js): se mueven solos por las dunas
+             para que se entienda de un vistazo qué es RallyTracker. Lo decimos claramente en la etiqueta. -->
+        <section class="rt-portada" aria-labelledby="titulo-rt">
+            <div id="mapa-demo" aria-hidden="true"></div>
+            <div class="rt-portada-velo" aria-hidden="true"></div>
+            <div class="contenedor rt-portada-texto">
+                <p class="etiqueta rt-directo"><span class="rt-punto-vivo"></span> Seguimiento en directo</p>
+                <h1 id="titulo-rt">Rally<span>Tracker</span></h1>
+                <p class="subtitulo">Cada coche del raid, en el mapa y en tiempo real. Para la familia que espera en casa, para la organización que cuida de todos y para los equipos que quieren revivir su ruta.</p>
+                <div class="botones">
+                    <a class="boton boton-naranja" href="#precios">Ver precios</a>
+                    <a class="boton boton-borde" href="https://momios-raid-live.knobbyguild.chatgpt.site/" target="_blank" rel="noopener">Abrir RallyTracker ↗</a>
+                </div>
+            </div>
+            <p class="rt-aviso-demo">Demostración · posiciones simuladas en el Erg Chebbi</p>
+        </section>
+
+        <!-- ============ CIFRAS RÁPIDAS ============ -->
+        <section class="rt-cifras">
+            <div class="contenedor rt-cifras-fila">
+                <div class="aparece"><strong>En directo</strong><span>posición de cada vehículo</span></div>
+                <div class="aparece"><strong>3 mapas</strong><span>satélite, mapa y topográfico</span></div>
+                <div class="aparece"><strong>20 GB</strong><span>de datos de Maroc Telecom incluidos</span></div>
+                <div class="aparece"><strong>0 datos</strong><span>de contacto o matrícula a la vista</span></div>
+            </div>
+        </section>
+
+        <!-- ============ QUÉ HACE: seis funciones en tarjetas ============ -->
+        <section class="seccion">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Qué hace RallyTracker</p>
+                    <h2>Todo el raid en una pantalla</h2>
+                    <p>Se abre desde el navegador del móvil o del ordenador. No hay que instalar nada.</p>
+                </div>
+                <div class="rt-funciones">
+                    <article class="rt-funcion aparece">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
+                        <h3>Posición en directo</h3>
+                        <p>Cada vehículo aparece en el mapa con su número y avanza a medida que recorre la etapa.</p>
+                    </article>
+                    <article class="rt-funcion aparece">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+                        <h3>Satélite, mapa o topo</h3>
+                        <p>Elige cómo ver el terreno: foto de satélite, mapa de carreteras o topográfico, y a pantalla completa.</p>
+                    </article>
+                    <article class="rt-funcion aparece">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8L12 3Z"/></svg>
+                        <h3>Sigue a los tuyos</h3>
+                        <p>Mira a todos o sigue solo a quien te importa: participantes, tus equipos favoritos o el staff.</p>
+                    </article>
+                    <article class="rt-funcion aparece">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>
+                        <h3>Puntos de paso</h3>
+                        <p>La organización ve cuándo pasa cada coche por los puntos de paso de la etapa y cuántos kilómetros lleva recorridos.</p>
+                    </article>
+                    <article class="rt-funcion aparece">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18"/><path d="m3 16 5-6 4 3 4-7 5 6"/></svg>
+                        <h3>Perfil de la etapa</h3>
+                        <p>El gráfico de altitud de la ruta del día, kilómetro a kilómetro, debajo del mapa.</p>
+                    </article>
+                    <article class="rt-funcion aparece">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+                        <h3>Privacidad</h3>
+                        <p>En el mapa público no se muestran datos de contacto ni matrículas. Solo el número y el nombre del equipo, y solo se muestran los datos que tú has autorizado.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PARA QUIÉN: tres fotos del raid ============ -->
+        <section class="seccion seccion-beige">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Para quién es</p>
+                    <h2>Tres miradas al mismo mapa</h2>
+                </div>
+                <div class="rt-quienes">
+                    <article class="rt-quien aparece">
+                        <figure><img src="fotos/2026/saludo-a-casa.jpg" alt="Un grupo de participantes saludando a la cámara junto a su coche" loading="lazy"></figure>
+                        <h3>La familia, desde casa</h3>
+                        <p>Saber dónde están los tuyos en mitad del desierto, sin esperar al mensaje de la noche.</p>
+                    </article>
+                    <article class="rt-quien aparece">
+                        <figure><img src="fotos/2026/briefing.jpg" alt="Reunión de la organización con los participantes en el salón del hotel" loading="lazy"></figure>
+                        <h3>La organización</h3>
+                        <p>Ver de un vistazo si algún coche se ha parado o se ha salido de la ruta, y llegar antes si hace falta ayuda.</p>
+                    </article>
+                    <article class="rt-quien aparece">
+                        <figure><img src="fotos/2026/suzuki-pista.jpg" alt="Un Suzuki rojo del raid por una pista del desierto" loading="lazy"></figure>
+                        <h3>Los equipos</h3>
+                        <p>Revivir el recorrido de cada día y compartirlo con quien se quedó en casa.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CÓMO FUNCIONA: los pasos van apareciendo uno a uno ============ -->
+        <section class="seccion rt-control-seccion">
+            <div class="contenedor rt-control">
+                <div class="aparece">
+                    <p class="etiqueta">Cómo funciona</p>
+                    <h2>Del día de las verificaciones a la llegada a Fez</h2>
+                    <p class="texto-grande">La organización te da la tarjeta de datos y tú solo tienes que llevar una tablet y un teléfono Android en el coche. Mientras tanto, desde casa os siguen en el mapa.</p>
+                </div>
+                <div class="rt-pasos-caja aparece">
+                    <div class="rt-pasos-cabeza"><span>Así funciona</span><span class="rt-actualizado"><span class="rt-punto-vivo"></span> en directo</span></div>
+                    <ol class="rt-pasos">
+                        <li><b>1</b><span><strong>Verificaciones.</strong> Ese día se abona RallyTracker y recibes la tarjeta de datos de 20 GB de Maroc Telecom.</span></li>
+                        <li><b>2</b><span><strong>Tu tablet y tu teléfono Android.</strong> Son obligatorios: con la tarjeta de datos, mantienen el coche conectado durante todo el raid.</span></li>
+                        <li><b>3</b><span><strong>En ruta.</strong> Tu posición aparece en el mapa y la organización sabe en todo momento dónde estás.</span></li>
+                        <li><b>4</b><span><strong>Desde casa.</strong> Familia y amigos os siguen desde el móvil o el ordenador, sin instalar nada.</span></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PRECIOS ============ -->
+        <section class="seccion seccion-azul" id="precios">
+            <div class="contenedor">
+                <div class="cabeza-seccion aparece">
+                    <p class="etiqueta">Precios</p>
+                    <h2>Un precio, todo incluido</h2>
+                    <p>RallyTracker arranca en la próxima edición del Momios Raid.</p>
+                </div>
+                <div class="rt-precios rt-precios-uno">
+                    <article class="rt-precio rt-precio-destacado rt-precio-horizontal aparece">
+                        <img class="rt-precio-foto" src="fotos/2026/coches-pista.jpg" alt="Coches del Momios Raid en una pista del desierto" loading="lazy">
+                        <div class="rt-precio-cuerpo">
+                        <p class="rt-insignia">Próxima edición</p>
+                        <h3>RallyTracker</h3>
+                        <p class="rt-cantidad">100 € <span>por equipo</span></p>
+                        <p>Seguimiento durante todo el raid, gestionado por la organización.</p>
+                        <ul>
+                            <li>Posición en directo en el mapa</li>
+                            <li>Tarjeta de datos de 20 GB de Maroc Telecom, proporcionada por la organización</li>
+                            <li>Recorrido de cada etapa guardado para revivirlo</li>
+                            <li>Perfil de altitud de cada etapa</li>
+                            <li>Supervisión en directo durante todo el raid</li>
+                        </ul>
+                        </div>
+                    </article>
+                </div>
+                <p class="nota rt-nota-precios aparece">Precio por equipo. Se abona el día de las verificaciones. Es obligatorio llevar una tablet y un teléfono Android.</p>
+                <div class="botones rt-centrado aparece">
+                    <a class="boton boton-naranja" href="contacto.html">Pedir información</a>
+                    <a class="boton boton-borde" href="https://momios-raid-live.knobbyguild.chatgpt.site/" target="_blank" rel="noopener">Abrir RallyTracker ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie" id="pie"></footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/web.js?v=20261211b"></script>
+    <script src="js/v2.js"></script>
+    <script src="js/rallytracker.js"></script>
+    <!-- Banner de cookies y bloqueo del contenido externo hasta que se acepte -->
+    <script src="js/cookies.js"></script>
+</body>
+
+</html>

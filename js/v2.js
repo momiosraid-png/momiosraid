@@ -12,7 +12,7 @@ const NOMBRES = {
     "preguntas": "Preguntas frecuentes", "normas": "Normas de participación", "momiostv": "MomiosTV",
     "galeria": "Galería", "contacto": "Contacto", "aviso-legal": "Aviso legal",
     "privacidad": "Política de privacidad", "gracias": "Mensaje enviado", "error": "Página no encontrada",
-    "cookies": "Política de cookies"
+    "cookies": "Política de cookies", "rallytracker": "RallyTracker"
 };
 
 
@@ -145,51 +145,6 @@ if (kilos && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             if (t < 1) requestAnimationFrame(paso);
         })(inicio);
     }, { threshold: 0.6 }).observe(kilos);
-}
-
-
-/* ---------- Recorrido con scroll (portada) ----------
-   El mapa se queda quieto a un lado ("sticky") mientras bajas.
-   Cada etapa que llega al centro de la pantalla se destaca y el mapa vuela hasta ella.
-   H1: siempre se ve en qué etapa estás (número grande y barra de progreso). */
-const cajaScroll = document.getElementById("mapa-scroll");
-if (cajaScroll && window.L) {
-    const m = crearMapaMomios(cajaScroll);
-    const pasosRuta = [...document.querySelectorAll(".paso-ruta")];
-    const indicador = document.getElementById("etapa-actual");
-    const barraRuta = document.querySelector(".ruta-progreso i");
-    const fotoEtapa = document.getElementById("foto-etapa");
-    let activo = null;
-
-    function activar(paso) {
-        if (paso === activo) return;
-        activo = paso;
-        const i = Number(paso.dataset.etapa);           // -1 = ruta completa, 0…5 = etapas
-        pasosRuta.forEach(function (p) { p.classList.toggle("activo", p === paso); });
-        m.verEtapa(i);
-        indicador.textContent = i < 0 ? "Ruta completa" : "Etapa " + (i + 1) + " de 6";
-        barraRuta.style.width = ((i + 1) / 6 * 100) + "%";
-        // La foto pequeña de cada etapa cambia con un fundido
-        if (fotoEtapa && paso.dataset.foto) {
-            fotoEtapa.classList.add("cambiando");
-            setTimeout(function () {
-                fotoEtapa.src = paso.dataset.foto;
-                fotoEtapa.alt = paso.dataset.fotoAlt || "";
-                fotoEtapa.classList.remove("cambiando");
-            }, 250);
-        }
-    }
-
-    // La etapa "activa" es la que cruza la franja central de la pantalla
-    const vigilanteRuta = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (e) { if (e.isIntersecting) activar(e.target); });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    pasosRuta.forEach(function (p) { vigilanteRuta.observe(p); });
-
-    // También se puede pulsar una etapa para ir a ella
-    pasosRuta.forEach(function (p) {
-        p.addEventListener("click", function () { p.scrollIntoView({ behavior: "smooth", block: "center" }); });
-    });
 }
 
 

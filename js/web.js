@@ -14,6 +14,8 @@ const ENLACES_MENU = [
     ["preguntas.html", "Preguntas"],
     ["normas.html", "Normas"],
     ["momiostv.html", "MomiosTV"],
+    ["rallytracker.html", "RallyTracker"],
+    ["editor/", "Roadbook"],          // Editor de Roadbook: pide usuario y contraseña (editor/index.html)
     ["galeria.html", "Galería"],
     ["contacto.html", "Contacto"]
 ];
@@ -76,7 +78,7 @@ pie.innerHTML =
     '<ul style="margin-top: 16px;"><li><a href="mailto:momiosraid@gmail.com">momiosraid@gmail.com</a></li>' +
     '<li><a href="tel:+34619959609">619 95 96 09</a></li></ul></div>' +
     "</div>" +
-    '<div class="pie-final"><p>© ' + new Date().getFullYear() + " Momios Raid · A.C. Vega Baja Racing Team · Vega Baja (Alicante)</p>" +
+    '<div class="pie-final"><div class="pie-creditos"><p>© ' + new Date().getFullYear() + " Momios Raid · A.C. Vega Baja Racing Team · Vega Baja (Alicante)</p><p class=\"pie-autora\">Creado y diseñado por Christina Monera</p></div>" +
     '<nav class="pie-legal" aria-label="Información legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Política de privacidad</a><a href="cookies.html">Política de cookies</a><a href="#" data-configurar-cookies>Configurar cookies</a><a href="normas.html">Normas de participación</a></nav></div>' +
     "</div>";
 
@@ -172,7 +174,7 @@ if (contenedorGrupos) {
         ["Ruedas", [["Neumáticos off-road", "Tacos reforzados"], ["2 ruedas de repuesto con llanta"], ["Compresor", "Conexión a mechero o batería"]]],
         ["Rescate en arena", [["2 planchas de desatasco", "Mejor si son rígidas"], ["2 eslingas de 3 m y 2 grilletes"], ["Enganche delantero y trasero"], ["Pala"]]],
         ["Protección del coche", [["Cubrecárter de material duro"], ["Extintor", "2 kg o dos de 1 kg"]]],
-        ["Comunicación y electrónica", [["Emisora CB 27 MHz", "Aconsejable también walkie de 2 m"], ["Cámara de grabación delantera"], ["Toma de 12 V y 2 cargadores USB"], ["Dos móviles y una tablet"], ["Un móvil con tarjeta marroquí"], ["Linternas frontales"]]],
+        ["Comunicación y electrónica", [["Emisora CB 27 MHz", "Aconsejable también walkie de 2 m"], ["Cámara de grabación delantera"], ["Toma de 12 V y 2 cargadores USB"], ["Dos móviles y una tablet", "Todos Android"], ["Un móvil con tarjeta marroquí"], ["Linternas frontales"]]],
         ["Seguridad y salud", [["Triángulos, luz de emergencia y chaleco"], ["Botiquín completo", "Analgésicos, antiinflamatorio, antidiarreico, protector solar y labial, desinfectante y vendas"]]],
         ["Viaje", [["Agua", "Al menos 2 litros por persona y día"], ["Garrafa de combustible", "Mínimo 10 litros"], ["Ropa de abrigo y neceser"]]],
         ["Solidario", [["20 kg de material escolar", "Más ropa o juguetes si quieres"]]]
@@ -370,7 +372,7 @@ function crearMapaMomios(caja) {
         L.circleMarker([c[1], c[2]], {
             radius: esMeta || esSalida ? 9 : 7, color: "#FFFFFF", weight: 3,
             fillColor: esMeta ? "#E8521A" : "#123E7A", fillOpacity: 1
-        }).addTo(mapa).bindTooltip(c[0] + (esSalida ? " · salida" : esMeta ? " · meta" : ""),
+        }).addTo(mapa).bindTooltip(c[0] + (esSalida ? " · salida" : esMeta ? " · llegada" : ""),
             { permanent: true, direction: "right", className: "etiqueta-mapa", offset: [8, 0] });
     });
 
