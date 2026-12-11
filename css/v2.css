@@ -710,8 +710,3 @@ body.con-banner-cookies .volver-arriba { bottom: 190px; }
     .menu { gap: 18px; }
     .menu a:not(.boton) { font-size: 16px; }
 }
-
-/* Enlace al editor de Roadbook: solo en ordenador (pantallas táctiles y estrechas no lo ven) */
-@media (max-width: 1023px), (pointer: coarse) {
-    .solo-ordenador { display: none !important; }
-}
