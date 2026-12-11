@@ -102,6 +102,28 @@
 </head>
 
 <body>
+    <!-- El editor solo funciona en ordenador: en móvil y tablet se muestra este aviso en lugar del acceso -->
+    <script>
+        (function () {
+            var tactil = matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches;
+            if (tactil || screen.width < 1024) {
+                document.documentElement.classList.add("solo-ordenador");
+            }
+        })();
+    </script>
+    <style>
+        html.solo-ordenador body > *:not(.aviso-ordenador) { display: none !important; }
+        .aviso-ordenador { display: none; }
+        html.solo-ordenador .aviso-ordenador { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin: 30vh 20px 0; padding: 32px 24px; text-align: center; background: var(--fondo); border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); position: relative; z-index: 10; }
+        .aviso-ordenador h1 { font-family: "Unbounded", sans-serif; color: var(--azul-noche); font-size: 1.3rem; margin: 0; }
+        .aviso-ordenador p { color: var(--texto-suave); margin: 0; max-width: 320px; }
+        .aviso-ordenador a { color: var(--naranja); font-weight: 600; }
+    </style>
+    <div class="aviso-ordenador">
+        <h1>Editor de Roadbook</h1>
+        <p>El editor solo está disponible desde un ordenador.</p>
+        <a href="../index.html">Volver a la web</a>
+    </div>
     <main class="tarjeta">
         <img class="logo" src="../fotos/logo-web.png" alt="Momios Raid">
         <h1>Editor de Roadbook</h1>

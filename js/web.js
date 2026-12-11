@@ -15,7 +15,7 @@ const ENLACES_MENU = [
     ["normas.html", "Normas"],
     ["momiostv.html", "MomiosTV"],
     ["rallytracker.html", "RallyTracker"],
-    ["editor/", "Roadbook"],          // Editor de Roadbook: pide usuario y contraseña (editor/index.html)
+    ["editor/", "Editor"],          // Editor de Roadbook: pide usuario y contraseña (editor/index.html)
     ["galeria.html", "Galería"],
     ["contacto.html", "Contacto"]
 ];
@@ -49,7 +49,9 @@ cabecera.innerHTML =
     '<button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>' +
     '<nav class="menu" id="menu" aria-label="Principal">' +
     ENLACES_MENU.map(function (e) {
-        const activo = e[0] === paginaActual + ".html" ? ' class="activo"' : "";
+        // El editor solo se ofrece en ordenador: en móvil y tablet se oculta (ver v2.css)
+        const clase = e[0] === "editor/" ? "solo-ordenador" : (e[0] === paginaActual + ".html" ? "activo" : "");
+        const activo = clase ? ' class="' + clase + '"' : "";
         return '<a href="' + e[0] + '"' + activo + ">" + e[1] + "</a>";
     }).join("") +
     '<a class="boton boton-naranja boton-pequeno" href="inscripciones.html">Inscripciones</a>' +
