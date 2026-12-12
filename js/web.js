@@ -15,7 +15,7 @@ const ENLACES_MENU = [
     ["normas.html", "Normas"],
     ["momiostv.html", "MomiosTV"],
     ["rallytracker.html", "RallyTracker"],
-    ["editor/", "Roadbook"],          // Editor de Roadbook: pide usuario y contraseña (editor/index.html)
+    ["editor/", "Editor"],            // Editor de Roadbook: pide usuario y contraseña (editor/index.html)
     ["galeria.html", "Galería"],
     ["contacto.html", "Contacto"]
 ];
